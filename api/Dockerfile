@@ -8,10 +8,14 @@ RUN groupadd -g 10001 appgroup && \
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY api/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app/ ./app/
+COPY api/app/ ./app/
+COPY scripts/ ./scripts/
+COPY eval/requirements.txt ./eval-requirements.txt
+RUN pip install --no-cache-dir -r eval-requirements.txt
+COPY eval/ ./eval/
 
 RUN chown -R appuser:appgroup /app
 

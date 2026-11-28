@@ -34,7 +34,7 @@ spec:
             - >-
               python -m eval.suite
               --golden eval/golden.jsonl
-              --api http://api
+              --api http://api:8000
               --collection rahbar
               --out /data/results &&
               python scripts/release_gate.py
