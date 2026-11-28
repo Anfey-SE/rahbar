@@ -27,7 +27,8 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
-          context: api
+          context: .
+          file: api/Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/rahbar-api:${{ github.sha }}
       - uses: docker/build-push-action@v6
