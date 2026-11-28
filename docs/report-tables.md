@@ -73,14 +73,23 @@
 | e2e.latency_p50_ms | 53562.75 | 23450.46 | 30112.29 |
 | e2e.latency_p95_ms | 102209.91 | 49192.91 | 53017.0 |
 
-## Part C1 & E3: Collection Comparison
+## Part C1 & E3: Consistent Component & Module Comparison (Final 47-Question Golden Set)
 
-| Collection | Golden Qs | R@3 | R@5 | MRR | nDCG@5 | Faith | LexSup | Abst | CitVal | p50 (ms) | p95 (ms) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rahbar (baseline 600/100) | 41 | 0.85 | 0.9 | 0.6972 | 0.7443 | 0.5417 | 0.7547 | 1.0 | 0.975 | 53562.75 | 102209.91 |
-| cand_800_150 (Cand A 800/150) | 41 | 0.85 | 0.9 | 0.6972 | 0.7443 | 0.55 | 0.9067 | 1.0 | 1.0 | 31288.83 | 80586.18 |
-| cand_100_0 (Cand B 100/0) | 41 | 0.7833 | 0.8833 | 0.655 | 0.7082 | 0.625 | 1.0 | None | 1.0 | 42737.94 | 69330.6 |
-| ragops_demo (Batch A+B drift) | 47 | 0.2353 | 0.2353 | 0.1863 | 0.1989 | 0.75 | 0.8556 | 0.9231 | 1.0 | 21908.36 | 50811.89 |
+| Collection | Golden Qs | Evaluated | R@3 | R@5 | MRR | nDCG@5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| rahbar (baseline 600/100) | 47 | 31 | 0.8548 | 0.9032 | 0.6909 | 0.7406 |
+| cand_800_150 (Cand A 800/150) | 47 | 31 | 0.8548 | 0.9032 | 0.6909 | 0.7406 |
+| cand_100_0 (Cand B 100/0) | 47 | 31 | 0.7903 | 0.8871 | 0.65 | 0.7057 |
+| ragops_demo (Batch A+B drift) | 47 | 34 | 0.2353 | 0.2353 | 0.1863 | 0.1989 |
+
+## Part C1 & E3: End-to-End Comparison (with Golden Set Version `n_questions`)
+
+| Collection | Golden Qs | Faith | LexSup | Abst | CitVal | p50 (ms) | p95 (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| rahbar (baseline 600/100) | 41 | 0.5417 | 0.7547 | 1.0 | 0.975 | 53562.75 | 102209.91 |
+| cand_800_150 (Cand A 800/150) | 41 | 0.55 | 0.9067 | 1.0 | 1.0 | 31288.83 | 80586.18 |
+| cand_100_0 (Cand B 100/0, 12 e2e Qs) | 41 | 0.625 | 1.0 | None | 1.0 | 42737.94 | 69330.6 |
+| ragops_demo (Batch A+B drift) | 47 | 0.75 | 0.8556 | 0.9231 | 1.0 | 21908.36 | 50811.89 |
 
 ## Part E: Query Coverage Before vs After
 

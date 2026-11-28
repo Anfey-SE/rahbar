@@ -137,13 +137,39 @@ def build_report_tables(results_dir: Path) -> str:
                 lines.append(f"| {k} | {v['run_1']} | {v['run_2']} | {v['abs_diff']} |")
             lines.append("")
 
-    # 3. Part C1 & E3: Cross-collection comparison
+    # 3. Part C1 & E3: Cross-collection comparison (consistent 47-Q component + E2E with n_questions noted)
+    comp47_rows: list[tuple[str, dict[str, Any]]] = []
+    for cname, label in (
+        ("rahbar", "rahbar (baseline 600/100)"),
+        ("cand_800_150", "cand_800_150 (Cand A 800/150)"),
+        ("cand_100_0", "cand_100_0 (Cand B 100/0)"),
+        ("ragops_demo", "ragops_demo (Batch A+B drift)"),
+    ):
+        p47 = results_dir / f"comp47-{cname}.json"
+        if p47.is_file():
+            comp47_rows.append((label, _load(p47)))
+
+    if comp47_rows:
+        lines.extend([
+            "## Part C1 & E3: Consistent Component & Module Comparison (Final 47-Question Golden Set)",
+            "",
+            "| Collection | Golden Qs | Evaluated | R@3 | R@5 | MRR | nDCG@5 |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ])
+        for label, d in comp47_rows:
+            c = d["levels"]["component"]
+            lines.append(
+                f"| {label} | {d.get('n_questions')} | {c.get('n_evaluated')} | {c.get('recall_at_3')} | "
+                f"{c.get('recall_at_5')} | {c.get('mrr')} | {c.get('ndcg_at_5')} |"
+            )
+        lines.append("")
+
     comp_rows: list[tuple[str, dict[str, Any]]] = []
     if rahbar_runs:
         comp_rows.append(("rahbar (baseline 600/100)", rahbar_runs[0][1]))
     for cname, label in (
         ("cand_800_150", "cand_800_150 (Cand A 800/150)"),
-        ("cand_100_0", "cand_100_0 (Cand B 100/0)"),
+        ("cand_100_0", "cand_100_0 (Cand B 100/0, 12 e2e Qs)"),
         ("ragops_demo", "ragops_demo (Batch A+B drift)"),
     ):
         runs = suites_by_col.get(cname, [])
@@ -152,17 +178,15 @@ def build_report_tables(results_dir: Path) -> str:
 
     if comp_rows:
         lines.extend([
-            "## Part C1 & E3: Collection Comparison",
+            "## Part C1 & E3: End-to-End Comparison (with Golden Set Version `n_questions`)",
             "",
-            "| Collection | Golden Qs | R@3 | R@5 | MRR | nDCG@5 | Faith | LexSup | Abst | CitVal | p50 (ms) | p95 (ms) |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+            "| Collection | Golden Qs | Faith | LexSup | Abst | CitVal | p50 (ms) | p95 (ms) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |",
         ])
         for label, d in comp_rows:
-            c = d["levels"]["component"]
             e = d["levels"]["e2e"]
             lines.append(
-                f"| {label} | {d.get('n_questions')} | {c.get('recall_at_3')} | {c.get('recall_at_5')} | "
-                f"{c.get('mrr')} | {c.get('ndcg_at_5')} | {e.get('faithfulness')} | {e.get('lexical_support')} | "
+                f"| {label} | {d.get('n_questions')} | {e.get('faithfulness')} | {e.get('lexical_support')} | "
                 f"{e.get('abstention_correctness')} | {e.get('citation_validity')} | "
                 f"{e.get('latency_p50_ms')} | {e.get('latency_p95_ms')} |"
             )
