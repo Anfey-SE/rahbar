@@ -17,6 +17,7 @@ from typing import Any, Protocol
 import httpx
 
 from .metrics import aggregate_component_metrics, score_question
+from .module_noise import apply_typos, run_module_level, run_noise_condition
 
 # Fixed 6-question subset for --quick (3 answerable, 1 hard, 2 unanswerable).
 QUICK_IDS: tuple[str, ...] = ("g01", "g04", "h01", "h06", "g26", "h07")
@@ -38,6 +39,10 @@ class ComponentRetriever(Protocol):
     def has_batch_b(self) -> bool: ...
 
     def collection_metadata(self) -> dict[str, Any]: ...
+
+    def embed_text(self, text: str) -> list[float]: ...
+
+    def sample_documents(self, limit: int = 50) -> list[str]: ...
 
 
 def _hash_embed(text: str, dim: int = 768) -> list[float]:
@@ -85,6 +90,17 @@ class ChromaComponentRetriever:
             settings=ChromaSettings(anonymized_telemetry=False),
         )
         self.collection = self.client.get_collection(collection_name)
+        sample = self.collection.get(limit=1, include=["metadatas"])
+        sample_metas = sample.get("metadatas") or []
+        self._has_status = bool(sample_metas and "status" in sample_metas[0])
+
+    def embed_text(self, text: str) -> list[float]:
+        return self._embed(text)
+
+    def sample_documents(self, limit: int = 50) -> list[str]:
+        res = self.collection.get(limit=limit, include=["documents"])
+        docs = res.get("documents") or []
+        return [str(d) for d in docs if d]
 
     def _embed(self, text: str) -> list[float]:
         if self.embed_provider == "hash" or self.embed_model == "hash-768":
@@ -103,11 +119,12 @@ class ChromaComponentRetriever:
 
     def retrieve_metas(self, question: str, k: int = 5) -> list[dict[str, Any]]:
         vec = self._embed(question)
-        where_filter: dict[str, Any] | None = (
-            None
-            if _OLDER_PATTERN.search(question)
-            else {"$and": [{"status": "active"}, {"superseded": False}]}
-        )
+        if _OLDER_PATTERN.search(question):
+            where_filter: dict[str, Any] | None = None
+        elif self._has_status:
+            where_filter = {"$and": [{"status": "active"}, {"superseded": False}]}
+        else:
+            where_filter = {"superseded": False}
         res = self.collection.query(
             query_embeddings=[vec],  # type: ignore[arg-type]
             n_results=k,
@@ -252,6 +269,36 @@ def _format_markdown_summary(result: dict[str, Any]) -> str:
         f"| Skipped | {len(result['skipped'])} |",
         "",
     ])
+    mod = result["levels"].get("module") or {}
+    if mod.get("paraphrase_gap") is not None:
+        lines.extend([
+            "## Module Level (Embedding)",
+            "",
+            "| Metric | Value |",
+            "| --- | --- |",
+            f"| Paraphrase mean cosine | {mod.get('paraphrase_mean_cosine')} |",
+            f"| Unrelated mean cosine | {mod.get('unrelated_mean_cosine')} |",
+            f"| Paraphrase gap | {mod.get('paraphrase_gap')} |",
+            f"| Embed mean (ms/chunk) | {mod.get('embed_ms_per_chunk')} |",
+            f"| Embed p95 (ms/chunk) | {mod.get('embed_p95_ms_per_chunk')} |",
+            f"| Max determinism diff | {mod.get('max_determinism_diff')} |",
+            "",
+        ])
+    noise = result["levels"].get("noise") or {}
+    if noise:
+        lines.extend([
+            "## Noise Test (Component Level)",
+            "",
+            "| Condition | recall@3 | recall@5 | MRR | nDCG@5 |",
+            "| --- | --- | --- | --- | --- |",
+        ])
+        for cond in ("clean", "irrelevant_docs", "typos"):
+            if cond in noise:
+                c = noise[cond]
+                lines.append(
+                    f"| {cond} | {c['recall_at_3']:.4f} | {c['recall_at_5']:.4f} | {c['mrr']:.4f} | {c['ndcg_at_5']:.4f} |"
+                )
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -264,6 +311,9 @@ def run_suite(
     seed: int = 42,
     retriever: ComponentRetriever | None = None,
     http_client: httpx.Client | None = None,
+    pairs_path: Path | None = None,
+    noise_retriever: ComponentRetriever | None = None,
+    run_noise: bool = False,
 ) -> tuple[dict[str, Any], Path, Path]:
     """Execute the evaluation suite and write JSON + Markdown outputs."""
     random.seed(seed)
@@ -330,6 +380,7 @@ def run_suite(
     per_question: list[dict[str, Any]] = []
     top_k = max(5, int(config_section["top_k"]))
 
+    evaluated_questions: list[dict[str, Any]] = []
     for q in selected:
         qid = q["id"]
         if q.get("must_abstain"):
@@ -340,6 +391,7 @@ def run_suite(
             skipped.append({"id": qid, "reason": "requires_batch: B not in collection"})
             continue
 
+        evaluated_questions.append(q)
         retrieved_metas = retriever.retrieve_metas(q["question"], k=top_k)
         scores = score_question(q.get("relevant") or [], retrieved_metas)
         per_question.append(
@@ -364,8 +416,86 @@ def run_suite(
         )
 
     agg = aggregate_component_metrics(per_question)
+
+    module_metrics: dict[str, Any] = {
+        "paraphrase_gap": None,
+        "embed_ms_per_chunk": None,
+        "max_determinism_diff": None,
+    }
+    if pairs_path is not None and pairs_path.is_file() and not quick:
+        sample_chunks = retriever.sample_documents(50)
+        if not sample_chunks:
+            sample_chunks = [q["question"] for q in evaluated_questions]
+        module_metrics = run_module_level(
+            pairs_path=pairs_path,
+            sample_chunks=sample_chunks,
+            embed_fn=retriever.embed_text,
+        )
+
+    noise_metrics: dict[str, Any] | None = None
+    if run_noise and not quick:
+        clean_summary = {
+            "recall_at_3": agg["recall_at_3"],
+            "recall_at_5": agg["recall_at_5"],
+            "mrr": agg["mrr"],
+            "ndcg_at_5": agg["ndcg_at_5"],
+        }
+        noise_metrics = {"clean": clean_summary}
+        if noise_retriever is not None:
+            irr = run_noise_condition(
+                evaluated_questions,
+                lambda txt: noise_retriever.retrieve_metas(txt, k=top_k),
+            )
+            noise_metrics["irrelevant_docs"] = {
+                "recall_at_3": irr["recall_at_3"],
+                "recall_at_5": irr["recall_at_5"],
+                "mrr": irr["mrr"],
+                "ndcg_at_5": irr["ndcg_at_5"],
+                "delta_recall_at_3": round(irr["recall_at_3"] - clean_summary["recall_at_3"], 4),
+                "delta_recall_at_5": round(irr["recall_at_5"] - clean_summary["recall_at_5"], 4),
+                "delta_mrr": round(irr["mrr"] - clean_summary["mrr"], 4),
+                "delta_ndcg_at_5": round(irr["ndcg_at_5"] - clean_summary["ndcg_at_5"], 4),
+            }
+        typo_rng = random.Random(seed)
+        typos_res = run_noise_condition(
+            evaluated_questions,
+            lambda txt: retriever.retrieve_metas(txt, k=top_k),
+            transform_query=lambda txt: apply_typos(txt, rate=0.05, rng=typo_rng),
+        )
+        noise_metrics["typos"] = {
+            "recall_at_3": typos_res["recall_at_3"],
+            "recall_at_5": typos_res["recall_at_5"],
+            "mrr": typos_res["mrr"],
+            "ndcg_at_5": typos_res["ndcg_at_5"],
+            "delta_recall_at_3": round(typos_res["recall_at_3"] - clean_summary["recall_at_3"], 4),
+            "delta_recall_at_5": round(typos_res["recall_at_5"] - clean_summary["recall_at_5"], 4),
+            "delta_mrr": round(typos_res["mrr"] - clean_summary["mrr"], 4),
+            "delta_ndcg_at_5": round(typos_res["ndcg_at_5"] - clean_summary["ndcg_at_5"], 4),
+        }
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     elapsed = round(time.perf_counter() - started, 2)
+
+    levels_dict: dict[str, Any] = {
+        "module": module_metrics,
+        "component": {
+            "recall_at_3": agg["recall_at_3"],
+            "recall_at_5": agg["recall_at_5"],
+            "mrr": agg["mrr"],
+            "ndcg_at_5": agg["ndcg_at_5"],
+            "n_evaluated": agg["n_evaluated"],
+            "per_question": per_question,
+        },
+        "e2e": {
+            "faithfulness": None,
+            "abstention_correctness": None,
+            "citation_validity": None,
+            "latency_p50_ms": None,
+            "latency_p95_ms": None,
+        },
+    }
+    if noise_metrics is not None:
+        levels_dict["noise"] = noise_metrics
 
     result: dict[str, Any] = {
         "timestamp": ts,
@@ -377,28 +507,7 @@ def run_suite(
         "elapsed_seconds": elapsed,
         "config": config_section,
         "skipped": skipped,
-        "levels": {
-            "module": {
-                "paraphrase_gap": None,
-                "embed_ms_per_chunk": None,
-                "max_determinism_diff": None,
-            },
-            "component": {
-                "recall_at_3": agg["recall_at_3"],
-                "recall_at_5": agg["recall_at_5"],
-                "mrr": agg["mrr"],
-                "ndcg_at_5": agg["ndcg_at_5"],
-                "n_evaluated": agg["n_evaluated"],
-                "per_question": per_question,
-            },
-            "e2e": {
-                "faithfulness": None,
-                "abstention_correctness": None,
-                "citation_validity": None,
-                "latency_p50_ms": None,
-                "latency_p95_ms": None,
-            },
-        },
+        "levels": levels_dict,
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)

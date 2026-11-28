@@ -42,6 +42,14 @@ class FakeRetriever:
     def collection_metadata(self) -> dict[str, Any]:
         return dict(self._meta)
 
+    def embed_text(self, text: str) -> list[float]:
+        # Deterministic 4-dim vector for offline tests
+        h = sum(ord(c) for c in text)
+        return [float((h % 7) + 1), float((len(text) % 5) + 1), 1.0, 0.5]
+
+    def sample_documents(self, limit: int = 50) -> list[str]:
+        return [f"Sample chunk text {i}" for i in range(limit)]
+
 
 def _mock_http_client(
     reported_collection: str = "ragops_demo",
@@ -293,3 +301,32 @@ def test_collection_mismatch_exits_nonzero(
     err = capsys.readouterr().err
     assert rc == 1
     assert "Collection mismatch" in err
+
+
+def test_module_and_noise_offline(tmp_path: Path) -> None:
+    from eval.suite.module_noise import apply_typos, run_module_level
+
+    pairs = tmp_path / "pairs.jsonl"
+    pairs.write_text(
+        json.dumps({"a": "hello world", "b": "hello world", "kind": "paraphrase"})
+        + "\n"
+        + json.dumps({"a": "hello world", "b": "unrelated xyz", "kind": "unrelated"})
+        + "\n",
+        encoding="utf-8",
+    )
+
+    def fake_embed(txt: str) -> list[float]:
+        if "hello" in txt:
+            return [1.0, 0.0, 0.0]
+        return [0.0, 1.0, 0.0]
+
+    mod = run_module_level(pairs, [f"chunk {i}" for i in range(55)], fake_embed)
+    assert mod["paraphrase_mean_cosine"] == 1.0
+    assert mod["unrelated_mean_cosine"] == 0.0
+    assert mod["paraphrase_gap"] == 1.0
+    assert mod["n_chunks_timed"] == 50
+    assert mod["max_determinism_diff"] == 0.0
+
+    import random
+    noisy = apply_typos("What is the minimum attendance?", rate=0.05, rng=random.Random(42))
+    assert noisy != "What is the minimum attendance?"
