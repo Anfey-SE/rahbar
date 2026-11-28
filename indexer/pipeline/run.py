@@ -84,6 +84,29 @@ def _front_matter(path: Path) -> dict[str, str]:
     return meta
 
 
+_SUPPORTED_EXTENSIONS = {".pdf", ".md", ".txt", ".html", ".htm", ".docx"}
+
+
+def _is_ignored_meta_file(path: Path) -> bool:
+    name_low = path.name.lower()
+    return (
+        not path.is_file()
+        or path.name.startswith(".")
+        or name_low == "_index.json"
+        or name_low.startswith("readme")
+        or name_low.startswith("planted")
+    )
+
+
+def discover_unsupported(input_dir: Path | str) -> list[Path]:
+    """Return regular non-meta files with unsupported extensions."""
+    root = Path(input_dir)
+    return [
+        p for p in sorted(root.iterdir())
+        if not _is_ignored_meta_file(p) and p.suffix.lower() not in _SUPPORTED_EXTENSIONS
+    ]
+
+
 def discover(
     input_dir: Path | str, index_path: Path | None = None
 ) -> list[tuple[Path, str, bool]]:
@@ -125,9 +148,9 @@ def discover(
 
     found = []
     for path in sorted(root.iterdir()):
-        if path.suffix.lower() not in {".pdf", ".md", ".txt"}:
+        if _is_ignored_meta_file(path):
             continue
-        if path.name.lower().startswith("readme") or path.name.lower().startswith("planted"):
+        if path.suffix.lower() not in _SUPPORTED_EXTENSIONS:
             continue
         if path.name in index_entries:
             ver, sup = index_entries[path.name]
@@ -381,7 +404,8 @@ def run_ingest(
 
     index_path = input_dir / "_index.json"
     documents = discover(input_dir, index_path if index_path.exists() else None)
-    if not documents:
+    unsupported_files = discover_unsupported(input_dir)
+    if not documents and not unsupported_files:
         raise SystemExit(f"no documents found in {input_dir}")
 
     collection = _get_collection(settings)
@@ -398,6 +422,31 @@ def run_ingest(
     }
     verification_results: list[dict[str, Any]] = []
     input_doc_ids: set[str] = set()
+
+    for bad_path in unsupported_files:
+        ext = bad_path.suffix.lower() or "(none)"
+        reason = f"unsupported file type: {ext}"
+        counts["documents_seen"] += 1
+        counts["documents_quarantined"] += 1
+        doc_id = _doc_id_from_stem(bad_path.stem)
+        v_dict = {
+            "file": bad_path.name,
+            "doc_id": doc_id,
+            "doc_hash": _sha256_hex(bad_path.read_bytes()),
+            "checks": {
+                "quality": {"pass": False, "skipped": False, "reason": reason, "details": {}},
+                "completeness": {"pass": False, "skipped": True, "reason": f"not evaluated: {reason}", "details": {}},
+                "recency": {"pass": False, "skipped": True, "reason": f"not evaluated: {reason}", "details": {}},
+                "uniqueness": {"pass": False, "skipped": True, "reason": f"not evaluated: {reason}", "details": {}},
+            },
+            "warnings": [],
+            "decision": "quarantined",
+            "reason": reason,
+            "actions": ["quarantined"],
+        }
+        _quarantine_doc(bad_path, dirs["quarantine"], v_dict)
+        verification_results.append(v_dict)
+        _log("quarantined unsupported file", source=bad_path.name, reason=reason)
 
     # Load existing active documents and uniqueness reference data
     existing_active_docs: list[dict[str, Any]] = []

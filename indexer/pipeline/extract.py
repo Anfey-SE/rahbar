@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import gc
+import html
 import logging
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 
 from .models import Document, Page
@@ -162,12 +164,80 @@ def _extract_text(path: str, doc_version: str, superseded: bool) -> Document:
     )
 
 
+class _HTMLTextExtractor(HTMLParser):
+    """Strip HTML tags, scripts, and styles into clean plain text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._skip_depth = 0
+        self._parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() in {"script", "style"}:
+            self._skip_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"script", "style"} and self._skip_depth > 0:
+            self._skip_depth -= 1
+        elif tag.lower() in {"p", "div", "br", "li", "h1", "h2", "h3", "h4", "tr"}:
+            self._parts.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0:
+            self._parts.append(data)
+
+    def text(self) -> str:
+        raw = html.unescape("".join(self._parts))
+        lines = [ln.strip() for ln in raw.splitlines()]
+        return "\n".join(ln for ln in lines if ln)
+
+
+def _extract_html(path: str, doc_version: str, superseded: bool) -> Document:
+    source = Path(path).name
+    raw_html = Path(path).read_text(encoding="utf-8", errors="replace")
+    parser = _HTMLTextExtractor()
+    parser.feed(raw_html)
+    parser.close()
+    return Document(
+        source=source,
+        doc_version=doc_version,
+        superseded=superseded,
+        pages=[Page(source=source, page=1, text=parser.text(), ocr=False)],
+    )
+
+
+def _extract_docx(path: str, doc_version: str, superseded: bool) -> Document:
+    try:
+        import docx  # type: ignore[import-untyped]
+    except ImportError:
+        raise RuntimeError("python-docx not installed: pip install python-docx") from None
+
+    source = Path(path).name
+    doc = docx.Document(path)
+    parts = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
+    for table in doc.tables:
+        for row in table.rows:
+            cells = [c.text.strip() for c in row.cells if c.text and c.text.strip()]
+            if cells:
+                parts.append(" | ".join(cells))
+    return Document(
+        source=source,
+        doc_version=doc_version,
+        superseded=superseded,
+        pages=[Page(source=source, page=1, text="\n".join(parts), ocr=False)],
+    )
+
+
 def extract(path: str, doc_version: str, superseded: bool) -> Document:
     """Return the document's text, page by page."""
     suffix = Path(path).suffix.lower()
     if suffix == ".pdf":
         return _extract_pdf(path, doc_version, superseded)
-    elif suffix in {".md", ".txt", ".html"}:
+    elif suffix in {".md", ".txt"}:
         return _extract_text(path, doc_version, superseded)
+    elif suffix in {".html", ".htm"}:
+        return _extract_html(path, doc_version, superseded)
+    elif suffix == ".docx":
+        return _extract_docx(path, doc_version, superseded)
     else:
         raise ValueError(f"Unsupported format: {suffix}")
