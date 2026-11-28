@@ -43,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          docker build -t rahbar-api:ci api
+          docker build -t rahbar-api:ci -f api/Dockerfile .
           docker build -t rahbar-indexer:ci indexer
           docker build -t rahbar-ui:ci ui
   scan:
@@ -64,7 +64,7 @@ jobs:
         with: { cluster_name: rahbar }
       - name: Build and load images
         run: |
-          docker build -t rahbar-api:dev api
+          docker build -t rahbar-api:dev -f api/Dockerfile .
           docker build -t rahbar-indexer:dev indexer
           docker build -t rahbar-ui:dev ui
           for i in rahbar-api rahbar-indexer rahbar-ui; do kind load docker-image $i:dev --name rahbar; done
