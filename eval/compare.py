@@ -18,6 +18,7 @@ _METRICS: list[tuple[str, str, str, bool]] = [
     ("component.mrr", "component", "mrr", True),
     ("component.ndcg_at_5", "component", "ndcg_at_5", True),
     ("e2e.faithfulness", "e2e", "faithfulness", True),
+    ("e2e.lexical_support", "e2e", "lexical_support", True),
     ("e2e.abstention_correctness", "e2e", "abstention_correctness", True),
     ("e2e.citation_validity", "e2e", "citation_validity", True),
     ("e2e.latency_p50_ms", "e2e", "latency_p50_ms", False),
@@ -67,8 +68,10 @@ def format_compare_markdown(
     """Render comparison table in Markdown."""
     b_col = baseline.get("collection", "baseline")
     c_col = candidate.get("collection", "candidate")
+    b_nq = baseline.get("n_questions", "?")
+    c_nq = candidate.get("n_questions", "?")
     lines = [
-        f"# Comparison: `{b_col}` (baseline) vs `{c_col}` (candidate)",
+        f"# Comparison: `{b_col}` (baseline, n_questions={b_nq}) vs `{c_col}` (candidate, n_questions={c_nq})",
         "",
         "| Metric | Baseline | Candidate | Abs Diff | Rel Diff | Verdict |",
         "| --- | --- | --- | --- | --- | --- |",

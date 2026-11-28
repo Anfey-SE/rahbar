@@ -42,7 +42,8 @@
 | Component | recall@5 | 0.9 |
 | Component | MRR | 0.6972 |
 | Component | nDCG@5 | 0.7443 |
-| End-to-End | Faithfulness (3B judge) | 0.0 |
+| End-to-End | Faithfulness (3B judge) | 0.4615 |
+| End-to-End | Lexical support | 0.8008 |
 | End-to-End | Abstention correctness | 1.0 |
 | End-to-End | Citation validity | 1.0 |
 | End-to-End | Latency p50 / p95 (ms) | 23450.46 / 49192.91 |
@@ -74,12 +75,12 @@
 
 ## Part C1 & E3: Collection Comparison
 
-| Collection | R@3 | R@5 | MRR | nDCG@5 | Abstention | Cit Valid | p50 (ms) | p95 (ms) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| rahbar (baseline 600/100) | 0.85 | 0.9 | 0.6972 | 0.7443 | 1.0 | 0.975 | 53562.75 | 102209.91 |
-| cand_800_150 (Cand A 800/150) | 0.85 | 0.9 | 0.6972 | 0.7443 | 1.0 | 1.0 | 31288.83 | 80586.18 |
-| cand_100_0 (Cand B 100/0) | 0.7833 | 0.8833 | 0.655 | 0.7082 | None | 1.0 | 42737.94 | 69330.6 |
-| ragops_demo (Batch A+B drift) | 0.2353 | 0.2353 | 0.1863 | 0.1989 | 0.9231 | 1.0 | 21908.36 | 50811.89 |
+| Collection | Golden Qs | R@3 | R@5 | MRR | nDCG@5 | Faith | LexSup | Abst | CitVal | p50 (ms) | p95 (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| rahbar (baseline 600/100) | 41 | 0.85 | 0.9 | 0.6972 | 0.7443 | 0.5417 | 0.7547 | 1.0 | 0.975 | 53562.75 | 102209.91 |
+| cand_800_150 (Cand A 800/150) | 41 | 0.85 | 0.9 | 0.6972 | 0.7443 | 0.55 | 0.9067 | 1.0 | 1.0 | 31288.83 | 80586.18 |
+| cand_100_0 (Cand B 100/0) | 41 | 0.7833 | 0.8833 | 0.655 | 0.7082 | 0.625 | 1.0 | None | 1.0 | 42737.94 | 69330.6 |
+| ragops_demo (Batch A+B drift) | 47 | 0.2353 | 0.2353 | 0.1863 | 0.1989 | 0.75 | 0.8556 | 0.9231 | 1.0 | 21908.36 | 50811.89 |
 
 ## Part E: Query Coverage Before vs After
 

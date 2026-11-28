@@ -318,6 +318,7 @@ def _format_markdown_summary(result: dict[str, Any]) -> str:
             "| Metric | Value |",
             "| --- | --- |",
             f"| Faithfulness | {e2e['faithfulness']:.4f} |",
+            f"| Lexical support | {e2e.get('lexical_support')} |",
             f"| Abstention correctness | {e2e.get('abstention_correctness')} |",
             f"| Citation validity | {e2e['citation_validity']:.4f} |",
             f"| Latency p50 (ms) | {e2e['latency_p50_ms']} |",
@@ -580,6 +581,11 @@ def run_suite(
     }
     if e2e_details is not None:
         result["details"] = {"e2e": e2e_details}
+        result["verdicts_by_id"] = {
+            str(r["id"]): str(r["judge_verdict"])
+            for r in e2e_details
+            if r.get("answered_from_context") and r.get("judge_verdict")
+        }
 
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / f"suite-{ts}.json"

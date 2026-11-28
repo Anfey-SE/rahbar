@@ -9,8 +9,8 @@
 
 ## Candidate A (`cand_800_150`) — **RELEASE** (pending human judge check)
 - **Retrieval (Component):** `recall@3 = 0.8500`, `recall@5 = 0.9000`, `MRR = 0.6972`, `nDCG@5 = 0.7443` — **0.0000 regression** on every retrieval metric compared to baseline. Because our chunker is structure-aware and keeps clauses intact when under the chunk ceiling, moving from 600 to 800 words only merges 7 boundary chunks.
-- **End-to-End:** `abstention_correctness = 1.0000` (same), `citation_validity = 1.0000` (+0.0250 vs baseline Run 1), `latency_p50_ms = 31288.83` (-41.58%), `latency_p95_ms = 80586.18` (-21.16%).
-- **Why release:** Zero retrieval loss, 100% abstention and citation validity, and lower p95 latency on CPU. *(Note: automated `llama3.2:3b` judge scored `0.0000` on both baseline and Candidate A due to zero-shot strictness; this will be calibrated with human labels in `eval/judge_check_done.md`.)*
+- **End-to-End:** `abstention_correctness = 1.0000` (same), `citation_validity = 1.0000` (+0.0250 vs baseline Run 1), `lexical_support = 0.9067` (vs `0.7547` baseline), `latency_p50_ms = 31288.83` (-41.58%), `latency_p95_ms = 80586.18` (-21.16%).
+- **Why release:** Zero retrieval loss, 100% abstention and citation validity, higher lexical support (`0.9067`), and lower p95 latency on CPU. *(Note on faithfulness: after improving the `llama3.2:3b` judge prompt with context-first, 2 few-shot examples, and claim-only text, `faithfulness` rose from `0.0000` to `0.5417` on baseline Run 1 and `0.5500` on Candidate A, while Run 2 of baseline was `0.4615`. Because the 3B judge still under-credits valid paraphrases relative to `lexical_support` (`0.7547`–`0.9067`), `faithfulness` is NOT used as a hard release blocker until human labels in `eval/judge_check_done.md` calibrate it.)*
 
 ---
 

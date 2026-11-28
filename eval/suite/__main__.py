@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-from .e2e import compute_judge_agreement
+from .e2e import compute_judge_agreement, rejudge_results
 from .runner import (
     ChromaComponentRetriever,
     _format_markdown_summary,
@@ -21,21 +21,47 @@ from .runner import (
 def _run_judge_agreement(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Compute judge vs human agreement.")
     parser.add_argument("--done", default="eval/judge_check_done.md")
+    parser.add_argument("--results", default=None, help="Optional suite JSON with verdicts_by_id")
     parser.add_argument("--out", default="eval/results/judge-agreement.json")
     args = parser.parse_args(argv)
     done_path = Path(args.done)
     if not done_path.is_file():
         print(f"ERROR: file not found: {done_path}", file=sys.stderr)
         return 1
-    rep = compute_judge_agreement(done_path, Path(args.out))
+    res_path = Path(args.results) if args.results else None
+    rep = compute_judge_agreement(done_path, Path(args.out), results_path=res_path)
     print(f"n_labeled={rep['n_labeled']} agreed={rep['agreed']} agreement_rate={rep['agreement_rate']}")
     print(f"confusion_matrix={rep['confusion_matrix']}")
+    return 0
+
+
+def _run_rejudge(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="Re-run judge only on stored E2E results.")
+    parser.add_argument("--results", required=True, help="Path to suite-*.json file")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args(argv)
+    res_path = Path(args.results)
+    if not res_path.is_file():
+        print(f"ERROR: results file not found: {res_path}", file=sys.stderr)
+        return 1
+    ollama_url = os.environ.get("OLLAMA_URL", "http://172.21.64.1:11434")
+    data = rejudge_results(res_path, ollama_url=ollama_url, seed=args.seed)
+    md_path = res_path.with_suffix(".md")
+    if md_path.exists():
+        md_path.write_text(_format_markdown_summary(data), encoding="utf-8")
+    e2e = data["levels"]["e2e"]
+    print(
+        f"rejudged={res_path.name} answered={len(data.get('verdicts_by_id', {}))} "
+        f"faithfulness={e2e['faithfulness']:.4f} lexical_support={e2e['lexical_support']:.4f}"
+    )
     return 0
 
 
 def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "judge-agreement":
         return _run_judge_agreement(sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == "rejudge":
+        return _run_rejudge(sys.argv[2:])
 
     parser = argparse.ArgumentParser(description="RAHBAR RAGOps evaluation suite.")
     parser.add_argument("--golden", required=True, help="Path to eval/golden.jsonl")

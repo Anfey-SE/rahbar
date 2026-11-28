@@ -401,3 +401,49 @@ def test_e2e_and_judge_agreement_offline(tmp_path: Path) -> None:
     rep = compute_judge_agreement(done, tmp_path / "judge-agreement.json")
     assert rep["agreement_rate"] == 1.0
     assert rep["confusion_matrix"]["judge_supported_human_yes"] == 1
+
+
+def test_lexical_support_and_rejudge_offline(tmp_path: Path) -> None:
+    from eval.suite.e2e import (
+        compute_judge_agreement,
+        compute_lexical_support,
+        extract_claim_text,
+        rejudge_results,
+    )
+
+    assert extract_claim_text('{"answer": "Minimum CGPA is 2.00."}') == "Minimum CGPA is 2.00."
+    lex = compute_lexical_support(
+        "Minimum CGPA is 2.00 for undergraduate programs.",
+        ["5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs."],
+    )
+    assert lex >= 0.8
+
+    res_file = tmp_path / "suite.json"
+    res_file.write_text(
+        json.dumps({
+            "config": {"llm_model": "llama3.2:3b"},
+            "levels": {"e2e": {"faithfulness": 0.0}},
+            "details": {
+                "e2e": [
+                    {
+                        "id": "g01",
+                        "question": "CGPA?",
+                        "answered_from_context": True,
+                        "answer": "2.00",
+                        "contexts": ["Minimum CGPA is 2.00."],
+                        "judge_verdict": "NOT_SUPPORTED",
+                    }
+                ]
+            },
+        }),
+        encoding="utf-8",
+    )
+    updated = rejudge_results(res_file, judge_fn=lambda q, c, a: ("SUPPORTED", "SUPPORTED"))
+    assert updated["levels"]["e2e"]["faithfulness"] == 1.0
+    assert updated["levels"]["e2e"]["lexical_support"] == 1.0
+    assert updated["verdicts_by_id"] == {"g01": "SUPPORTED"}
+
+    done = tmp_path / "done.md"
+    done.write_text("## ID: g01\nJUDGE: NOT_SUPPORTED\nHUMAN: Y\n", encoding="utf-8")
+    agr = compute_judge_agreement(done, tmp_path / "agr.json", results_path=res_file)
+    assert agr["agreement_rate"] == 1.0

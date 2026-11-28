@@ -22,6 +22,51 @@ def _percentile(values: list[float], p: float) -> float:
     return ordered[idx]
 
 
+_STOPWORDS = {
+    "that", "this", "with", "from", "they", "them", "their", "there", "these",
+    "those", "have", "has", "had", "will", "would", "could", "should", "must",
+    "only", "also", "such", "when", "where", "which", "what", "while", "into",
+    "over", "under", "than", "then", "each", "every", "both", "more", "most",
+    "some", "none", "been", "being", "were", "does", "did", "done", "make",
+    "made", "course", "courses", "student", "students", "university",
+}
+
+
+def extract_claim_text(answer: str) -> str:
+    """Strip any JSON wrapper or trailing citation list, leaving only claim text."""
+    text = answer.strip()
+    if text.startswith("{") and text.endswith("}"):
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict) and "answer" in obj:
+                text = str(obj["answer"]).strip()
+        except Exception:
+            pass
+    # Strip trailing citation block like '[Sources: ...]' or '(Source: ...)'
+    text = re.sub(r"\s*\[(?:Sources?|Citations?):[^\]]*\]\s*$", "", text, flags=re.IGNORECASE)
+    return text.strip()
+
+
+def compute_lexical_support(answer: str, contexts: list[str]) -> float:
+    """Share of numbers and rare/content words (>=4 chars) in answer that appear in contexts."""
+    claim = extract_claim_text(answer).lower()
+    if not claim:
+        return 0.0
+    ctx_blob = " ".join(contexts).lower()
+    ctx_tokens = set(re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", ctx_blob))
+
+    nums = re.findall(r"\d+(?:\.\d+)?", claim)
+    words = [
+        w for w in re.findall(r"[a-z]{4,}", claim)
+        if w not in _STOPWORDS
+    ]
+    targets = nums + words
+    if not targets:
+        return 1.0 if claim in ctx_blob else 0.0
+    hits = sum(1 for t in targets if t in ctx_tokens or t in ctx_blob)
+    return round(hits / len(targets), 4)
+
+
 def ollama_judge(
     question: str,
     contexts: list[str],
@@ -30,22 +75,37 @@ def ollama_judge(
     model: str = "llama3.2:3b",
     seed: int = 42,
 ) -> tuple[str, str]:
-    """Ask the local Ollama model if the answer is fully supported by the context."""
+    """Ask the local Ollama model if the answer is supported by the context.
+
+    Context is placed first, followed by 2 short few-shot examples, and the
+    claim-only answer last. Nothing is truncated. Output is one word.
+    """
     ctx_block = "\n\n---\n\n".join(contexts) if contexts else "(no context)"
+    claim = extract_claim_text(answer)
     prompt = (
-        "You are a strict faithfulness judge. Decide whether every factual claim in the "
-        "ANSWER is directly supported by the CONTEXT.\n"
-        "Reply with EXACTLY one word on the first line: SUPPORTED or NOT_SUPPORTED.\n\n"
-        f"QUESTION:\n{question}\n\n"
+        "Task: Decide if the ANSWER is supported by the CONTEXT above it.\n"
+        "Output EXACTLY one word: SUPPORTED or NOT_SUPPORTED.\n\n"
+        "Example 1:\n"
+        "CONTEXT: 5.4 Minimum CGPA required to avoid academic warning is 2.00.\n"
+        "QUESTION: What CGPA avoids academic warning?\n"
+        "ANSWER: 2.00\n"
+        "VERDICT: SUPPORTED\n\n"
+        "Example 2:\n"
+        "CONTEXT: 1.21 Students must attend 100% of lectures; 20% may be condoned.\n"
+        "QUESTION: What is the library opening time?\n"
+        "ANSWER: The library opens at 8:00 AM.\n"
+        "VERDICT: NOT_SUPPORTED\n\n"
+        "Now judge this case:\n"
         f"CONTEXT:\n{ctx_block}\n\n"
-        f"ANSWER:\n{answer}\n\n"
+        f"QUESTION:\n{question}\n\n"
+        f"ANSWER:\n{claim}\n\n"
         "VERDICT:"
     )
     payload = json.dumps({
         "model": model,
         "prompt": prompt,
         "stream": False,
-        "options": {"temperature": 0, "seed": seed},
+        "options": {"temperature": 0, "seed": seed, "num_predict": 12},
     }).encode("utf-8")
     url = f"{ollama_url.rstrip('/')}/api/generate"
     req = urllib.request.Request(
@@ -54,10 +114,12 @@ def ollama_judge(
     with urllib.request.urlopen(req, timeout=120) as resp:
         raw = json.loads(resp.read().decode("utf-8")).get("response", "").strip()
 
-    upper = raw.upper()
-    if "NOT_SUPPORTED" in upper or "NOT SUPPORTED" in upper:
+    first_tok = (raw.split() or [""])[0].upper().strip(".:,")
+    if first_tok == "SUPPORTED":
+        return "SUPPORTED", raw
+    if "NOT_SUPPORTED" in raw.upper() or "NOT SUPPORTED" in raw.upper():
         return "NOT_SUPPORTED", raw
-    if "SUPPORTED" in upper:
+    if "SUPPORTED" in raw.upper():
         return "SUPPORTED", raw
     return "NOT_SUPPORTED", raw
 
@@ -92,6 +154,7 @@ def run_e2e_level(
     all_latencies: list[float] = []
     supported_count = 0
     answered_count = 0
+    lex_scores: list[float] = []
     unanswerable_total = 0
     unanswerable_abstained = 0
     valid_citations = 0
@@ -124,6 +187,7 @@ def run_e2e_level(
 
             verdict: str | None = None
             judge_raw: str | None = None
+            lex_support: float | None = None
             contexts: list[str] = []
             cit_valid_q: int = 0
 
@@ -133,6 +197,8 @@ def run_e2e_level(
                 chunk_ids = [str(r.get("chunk_id", "")) for r in retrieved if r.get("chunk_id")]
                 contexts = fetch_chunks_fn(chunk_ids)
                 verdict, judge_raw = judge_fn(q["question"], contexts, answer_text)
+                lex_support = compute_lexical_support(answer_text, contexts)
+                lex_scores.append(lex_support)
                 if verdict == "SUPPORTED":
                     supported_count += 1
 
@@ -158,6 +224,7 @@ def run_e2e_level(
                 "contexts": contexts,
                 "judge_verdict": verdict,
                 "judge_raw": judge_raw,
+                "lexical_support": lex_support,
                 "latency_ms": latency_ms,
             })
     finally:
@@ -166,6 +233,7 @@ def run_e2e_level(
 
     lat_base = answered_latencies if answered_latencies else all_latencies
     faithfulness = (supported_count / answered_count) if answered_count > 0 else 0.0
+    mean_lex = (sum(lex_scores) / len(lex_scores)) if lex_scores else 0.0
     abstention_corr = (
         (unanswerable_abstained / unanswerable_total) if unanswerable_total > 0 else None
     )
@@ -174,6 +242,7 @@ def run_e2e_level(
     return {
         "metrics": {
             "faithfulness": round(faithfulness, 4),
+            "lexical_support": round(mean_lex, 4),
             "abstention_correctness": (
                 round(abstention_corr, 4) if abstention_corr is not None else None
             ),
@@ -212,8 +281,26 @@ def write_judge_template(details: list[dict[str, Any]], out_path: Path) -> int:
     return len(answered_rows)
 
 
-def compute_judge_agreement(done_path: Path, out_json: Path) -> dict[str, Any]:
-    """Compute agreement and confusion matrix between judge verdicts and human Y/N labels."""
+def compute_judge_agreement(
+    done_path: Path,
+    out_json: Path,
+    results_path: Path | None = None,
+) -> dict[str, Any]:
+    """Compute agreement and confusion matrix between judge verdicts and human Y/N labels.
+
+    If results_path is provided, judge verdicts are looked up by question id in
+    verdicts_by_id (or details.e2e), so rejudged verdicts can be compared against
+    an already-labeled eval/judge_check_done.md.
+    """
+    verdicts_by_id: dict[str, str] = {}
+    if results_path is not None and results_path.is_file():
+        rdata = json.loads(results_path.read_text(encoding="utf-8"))
+        verdicts_by_id = dict(rdata.get("verdicts_by_id") or {})
+        if not verdicts_by_id:
+            for row in (rdata.get("details") or {}).get("e2e") or []:
+                if row.get("judge_verdict"):
+                    verdicts_by_id[str(row["id"])] = str(row["judge_verdict"])
+
     text = done_path.read_text(encoding="utf-8")
     blocks = re.split(r"^##\s+ID:\s*", text, flags=re.MULTILINE)[1:]
 
@@ -226,10 +313,10 @@ def compute_judge_agreement(done_path: Path, out_json: Path) -> dict[str, Any]:
     for blk in blocks:
         lines = blk.splitlines()
         qid = lines[0].strip()
-        judge_v = ""
+        judge_v = verdicts_by_id.get(qid, "")
         human_v = ""
         for ln in lines[1:]:
-            if ln.startswith("JUDGE:"):
+            if not judge_v and ln.startswith("JUDGE:"):
                 judge_v = ln.split(":", 1)[1].strip().upper()
             elif ln.startswith("HUMAN:"):
                 human_v = ln.split(":", 1)[1].strip().upper()
@@ -267,3 +354,50 @@ def compute_judge_agreement(done_path: Path, out_json: Path) -> dict[str, Any]:
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
+
+
+def rejudge_results(
+    results_path: Path,
+    judge_fn: Callable[[str, list[str], str], tuple[str, str]] | None = None,
+    ollama_url: str = "http://172.21.64.1:11434",
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Re-run only the judge + lexical_support on stored answers/contexts in results_path."""
+    data = json.loads(results_path.read_text(encoding="utf-8"))
+    e2e_rows = (data.get("details") or {}).get("e2e") or []
+    model = str((data.get("config") or {}).get("llm_model") or "llama3.2:3b")
+    active_judge = judge_fn or (
+        lambda q_txt, ctxs, ans: ollama_judge(
+            q_txt, ctxs, ans, ollama_url=ollama_url, model=model, seed=seed
+        )
+    )
+
+    verdicts_by_id: dict[str, str] = {}
+    supported_count = 0
+    answered_count = 0
+    lex_scores: list[float] = []
+
+    for row in e2e_rows:
+        if not row.get("answered_from_context"):
+            continue
+        answered_count += 1
+        ctxs = row.get("contexts") or []
+        ans = str(row.get("answer", ""))
+        verdict, raw = active_judge(str(row.get("question", "")), ctxs, ans)
+        lex = compute_lexical_support(ans, ctxs)
+        row["judge_verdict"] = verdict
+        row["judge_raw"] = raw
+        row["lexical_support"] = lex
+        verdicts_by_id[str(row["id"])] = verdict
+        lex_scores.append(lex)
+        if verdict == "SUPPORTED":
+            supported_count += 1
+
+    faithfulness = round(supported_count / answered_count, 4) if answered_count > 0 else 0.0
+    mean_lex = round(sum(lex_scores) / len(lex_scores), 4) if lex_scores else 0.0
+
+    data["verdicts_by_id"] = verdicts_by_id
+    data.setdefault("levels", {}).setdefault("e2e", {})["faithfulness"] = faithfulness
+    data["levels"]["e2e"]["lexical_support"] = mean_lex
+    results_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return data

@@ -1480,14 +1480,15 @@
       ]
     },
     "e2e": {
-      "faithfulness": 0.0,
+      "faithfulness": 0.75,
       "abstention_correctness": 0.9231,
       "citation_validity": 1.0,
       "latency_p50_ms": 21908.36,
       "latency_p95_ms": 50811.89,
       "n_evaluated": 47,
       "n_answered": 20,
-      "n_unanswerable": 13
+      "n_unanswerable": 13,
+      "lexical_support": 0.8556
     }
   },
   "details": {
@@ -1554,9 +1555,10 @@
           "N U C E S S t u d e n t i n undergraduate program A former student of the University seeking readmission in an undergraduate program can do so by taking the relevant admission test. After qualifying for the admission on merit, the student is admitted as a NEW student. a) A former student who has been on disciplinary warning shall not be readmitted. b) A former student whose admission was closed due to rd 3 academic warning will be readmitted only once. c) Only credits of relevant courses, which have been earned within the last five years with at-least C grade are transferable. d) CGPA earned at the previous admission is not transferred while transferring courses. e) FYP credits are not transferable.",
           "i. Internal sponsorships are available for Studying in regular semesters (spring and Fall). The following is the maximum number of semesters for which it can be availed. \u2022 Bachelor\u2019s 8 semesters \u2022 Master\u2019s 4 semesters \u2022 PhD 6 semesters ii. It shall not be available for repeat or withdrawn courses. This implies that it is available for studying a course only once. iii. It is suspended if the student\u2019s CGPA falls below the minimum specified to avoid warning and shall be restored upon getting out of warning by improvement in CGPA. iv. It shall be limited to tuition fee only."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 40415.03
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 40415.03,
+        "lexical_support": 1.0
       },
       {
         "id": "g02",
@@ -1674,9 +1676,10 @@
           "Academic performance is evaluated using letter grades and grade points assigned to each course credit. A minimum Cumulative Grade Point Average (CGPA) of 2.00 on a 4.00 scale is required for the award of an undergraduate degree. 5.1 Academic Warning: A student whose semester GPA falls below 2.00 in any semester is placed on Academic Warning. An academic warning serves as formal notification that academic performance must improve in subsequent semesters to meet graduation standards. 5.2 Academic Probation: A student whose CGPA falls below 2.00 at the end of any semester is placed on Academic Probation. While on probation, a student is restricted to a maximum course load of 15 credit hours and is advised to repeat courses in which grades of C- or lower were earned. 5.3 Dismissal: A student who remains on academic probation for two consecutive semesters and fails to raise the CGPA to 2.00 or higher shall be dismissed from the university for poor academic performance.",
           "b) A student on academic warning needs the approval of the Head of Department to register in desired courses. c) If, after a semester, the CGPA of a student is less than the required minimum, the Warning Count increases by one. d) If the Warning Count becomes three, admission of the student in the University is closed. e) If after receiving warning, CGPA improves and equals or exceeds the required minimum, the Warning Count is reset to zero. a) Must register for all such courses, in which the grade was F or U. b) Should register for all such courses, in which the grade was D, D+ or C-. c) Should not register for more than five courses. d) Students with warning count = 2 MUST not register for a new course. e) Parents/guardians are called to the campus for a consultative meeting with the HOD. f) Must obtain written approval from their Head of Department for each course that they register, add, drop or withdraw. g) Students studying under Honors Student's with an SGPA of 3.50 to 3.99 would be included in the Dean's List of Honors which shall be maintained in each campus at a prominent place to give recognition to their distinguished performance. The Dean's list will be issued and displayed after each semester and a recognitioncertificate will be issued. Student's name is also placed on the University's website. Only those students are included in the list who have completed the semester with regular course load prescribed in the study plan."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 26591.69
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 26591.69,
+        "lexical_support": 1.0
       },
       {
         "id": "g04",
@@ -1724,9 +1727,10 @@
           "a) At the end of every semester (including summer semester), warning is issued if the CGPA of a student is less than the minimum required for graduation. Minimum CGPA required to avoid academic warning: BS/BBA programs 2.00 MS/MBA programs 2.50 PhD programs 3.00",
           "Academic performance is evaluated using letter grades and grade points assigned to each course credit. A minimum Cumulative Grade Point Average (CGPA) of 2.00 on a 4.00 scale is required for the award of an undergraduate degree. 5.1 Academic Warning: A student whose semester GPA falls below 2.00 in any semester is placed on Academic Warning. An academic warning serves as formal notification that academic performance must improve in subsequent semesters to meet graduation standards. 5.2 Academic Probation: A student whose CGPA falls below 2.00 at the end of any semester is placed on Academic Probation. While on probation, a student is restricted to a maximum course load of 15 credit hours and is advised to repeat courses in which grades of C- or lower were earned. 5.3 Dismissal: A student who remains on academic probation for two consecutive semesters and fails to raise the CGPA to 2.00 or higher shall be dismissed from the university for poor academic performance."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 12836.01
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 12836.01,
+        "lexical_support": 1.0
       },
       {
         "id": "g05",
@@ -1790,9 +1794,10 @@
           "The Grade Point Average (GPA) provides a continuous scale (0.00 to 4.00) for grades earned. Two types of averages are computed using the grades obtained by the student, the Semester Grade Point Average (SGPA) and the Cumulative Grade Point Average (CGPA). SGPA is the weighted average of grade points earned in a semester. The weights are taken as the ratio of course credit hours to the total credit hours taken by the student in the semester. CGPA # Academic Rules and Regulations is the weighted average of all the courses taken so far. For repeat courses, only the most recent grade points are used (even if they are less than the earlier attempts).",
           "A student must repeat all failed courses. Students under warning should also repeat such passed courses in which their GPA was less than the minimum CGPA required for their degree. A student can also repeat a course if S(he) desire to improve his/her grade. Only the most recent grade is used in calculating the CGPA. A repeat count appears on the transcript for all repeated courses."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 21908.36
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 21908.36,
+        "lexical_support": 1.0
       },
       {
         "id": "g06",
@@ -1871,9 +1876,10 @@
           "The unacceptable use of Generative AI software broadly falls in line with other examples of academic misconduct that exist outside of Generative AI space. Students using the technology to simply circumvent the requirements of an assessment or using it to create entire assessments that they then disguise as their own original work is not acceptable. The requirement to declare, cite, reference and reflect on the use of Generative AI is designed to prevent students from simply using the technology to create assessments that they then claim as their own, and a student that refuses to declare how they have used the technology, does not cite it, reference it or reflect on its outputs may be attempting to hide the fact that the work is not their own. If staff suspect that students have used Generative AI in unacceptable ways, they may use the Turnitin detector score to help them identify how much of a document may have been written using AI. Some examples of misuse of Generative AI may include, but are not necessarily limited to: 1) Students generating an entire assignment submission and passing it off as their own work. 2) Submitting content generated by Generative AI tools without appropriate and correctly presented acknowledgement and citation of the source(s). 3) Using tools which paraphrase text to pass off the work of another person (including another student), organization, or content generated by artificial intelligence as the student\u2019s own. 4) Using manual or machine translation to translate the work of another person (including another student) or organization originally developed in a language other than English without appropriate and correctly presented acknowledgement and citation of the original source. 5) Submitting assessed work where the use of Generative AI has been cited, but the prompt given is in contravention of good academic practice e.g. \"write a literature review on climate change for my research paper.\" All work submitted must be the student\u2019s own. 6) Using tools in any other way that conflicts with the standards articulated (1) in degree level guidance or (2) in semester level guidance or (3) in the instructions you were given for the specific piece of assessed work. used as short quotations for a specific purpose. These quotations must be appropriately cited and the correct referencing conventions in the subject area used. \u2022 Taking notes during group work discussions \u2022 Getting ideas on how to present work \u2022 Organizing work \u2022 Formatting a reference list It is also possible to use Generative AI tools for proof reading and self-assessment (i.e. to get feedback on your work prior to submission), as deemed acceptable, however, it is not clear what happens to the data submitted to Generative AI tools, and so caution must be exercised. If work uploaded to Generative AI platforms is used to train the dataset from which it creates new responses for others, your work might be used in another\u2019s work, thereby risking plagiarism. Therefore, students should not upload their work to sites that do not have clear privacy policies and opt outs. Equally, it is not permissible to upload any personal or sensitive data, or University materials (e.g. lecture slides, teaching content, etc.) onto these systems without permission.",
           "To uphold ethical standards and ensure adherence to policies regarding the use of Generative AI tools at FAST-NUCES, robust monitoring and compliance measures are implemented. Monitoring procedures are systematically carried out to oversee the usage of Generative AI tools among faculty and students, ensuring alignment with established guidelines and regulations. Any instances of non-compliance are identified, and appropriate consequences are enforced to address violations effectively. These consequences may include disciplinary actions, such as warnings, suspension of privileges, or academic penalties, aimed at reinforcing the importance of responsible Generative AI utilization and upholding institutional integrity."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 44319.61
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 44319.61,
+        "lexical_support": 0.8462
       },
       {
         "id": "g07",
@@ -1991,9 +1997,10 @@
           "\u2022 Educate faculty about university research policy and process grant requests \u2022 Develop, maintain, and communicate pre and post-award administrative procedures for externally sponsored projects \u2022 Support faculty regarding contracts, progress reports, and other sponsor grants actions \u2022 Connect faculty and students with prospective industrial partners \u2022 Assist students, faculty and alumnus in pursuit of technological or social innovations \u2022 Mentor the promising start-ups during the initial period when they are most susceptible \u2022 Assist in patent filing and licensing \u2022 Keep web and social media presence to share the latest research, scholarship, and entrepreneurial opportunities",
           "Section 7 outlines the commercialization framework and equity sharing mechanisms for technical ventures spun out of university research laboratories. 7.1 Equity Participation: The university retains an institutional equity share of between five and fifteen percent in any startup established by faculty members utilizing university intellectual property or computing infrastructure. 7.2 Net Revenue Distribution: All royalties and commercial licensing revenues generated from patents assigned to the university shall be distributed according to the standard institutional allocation formula: sixty percent to the inventor faculty team, twenty percent to the originating academic department for laboratory enhancement, and twenty percent to the university central research endowment fund. 7.3 Conflict of Commitment: Faculty founders must disclose all outside commercial activities to the Office of Research, Innovation, and Commercialization (ORIC) and may dedicate at most one working day per week to startup operations."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 25806.96
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 25806.96,
+        "lexical_support": 0.9231
       },
       {
         "id": "g09",
@@ -2059,7 +2066,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 15618.89
+        "latency_ms": 15618.89,
+        "lexical_support": 1.0
       },
       {
         "id": "g10",
@@ -2231,9 +2239,10 @@
           ". (maximum of 2 year from the date of signing) 2. The Faculty Member will share the mandatory deliverables with ORIC office every six months. 3. The Faculty Member is not allowed to outsource the IP right to any third party with fee or without any fee without the approval of the University. 4, The Faculty Member will not share confidential information regarding the IP rights to anyone. 5. After the termination of this Agreement, The Faculty Member is not allowed to use IP in any manner, without renewing the agreement. 6. Incase of any dispute a committee will be made (by taking members from both sides, or from other university/IP office) to solve the issue. 7. The Maximum duration of this agreement will be two years for the date of signing. 8. Failure to abide the rules and regulation will lead to the immediate termination of the agreement. Signature and Date The Parties hereby agree to the terms and conditions set forth in this Agreement and such is demonstrated throughout by their signatures below: On behalf of University Name: Director ORIC Signature: Date: On behalf of University Name: Rector Signature: Date: On behalf of startup Name: Signature: Date: Uo A",
           "i. Internal sponsorships are available for Studying in regular semesters (spring and Fall). The following is the maximum number of semesters for which it can be availed. \u2022 Bachelor\u2019s 8 semesters \u2022 Master\u2019s 4 semesters \u2022 PhD 6 semesters ii. It shall not be available for repeat or withdrawn courses. This implies that it is available for studying a course only once. iii. It is suspended if the student\u2019s CGPA falls below the minimum specified to avoid warning and shall be restored upon getting out of warning by improvement in CGPA. iv. It shall be limited to tuition fee only."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 11252.24
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 11252.24,
+        "lexical_support": 1.0
       },
       {
         "id": "g13",
@@ -2407,7 +2416,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 15411.85
+        "latency_ms": 15411.85,
+        "lexical_support": 0.0
       },
       {
         "id": "g16",
@@ -2602,7 +2612,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 23944.41
+        "latency_ms": 23944.41,
+        "lexical_support": 0.0
       },
       {
         "id": "g19",
@@ -2720,9 +2731,10 @@
           "The University acknowledges those students who complete their degree with high honours. The following honours are stated on the degree issued to such high achievers.",
           "Chiniot-Faisalabad Campus \u2022 Microsoft Learn Student Ambassador \u2022 Goonj (Charity Society) \u2022 Google Developers Student Club \u2022 Silent Steps (Social Welfare Society) \u2022 ACM Student Chapter \u2022 BOL (FAST Debating Society) \u2022 Sports Guild Society \u2022 Software Engineering Society \u2022 FAST Adventure Society \u2022 IEEE \u2013 Students Branch \u2022 FAST E-Gaming Society \u2022 FAST Videography Society \u2022 FAST Corporate Society (Corporate Liaison Society) \u2022 Digital Assets Trading Society \u2022 Dramocrats (Performing Arts Society) \u2022 Amnesty International \u2013 FAST Chapter \u2022 FAST Club of App Development \u2022 Career Connect \u2022 FAST Design and Marketing Studio \u2022 FAST Cybersecurity Society"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 41890.02
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 41890.02,
+        "lexical_support": 1.0
       },
       {
         "id": "g21",
@@ -2786,9 +2798,10 @@
           "The Grade Point Average (GPA) provides a continuous scale (0.00 to 4.00) for grades earned. Two types of averages are computed using the grades obtained by the student, the Semester Grade Point Average (SGPA) and the Cumulative Grade Point Average (CGPA). SGPA is the weighted average of grade points earned in a semester. The weights are taken as the ratio of course credit hours to the total credit hours taken by the student in the semester. CGPA # Academic Rules and Regulations is the weighted average of all the courses taken so far. For repeat courses, only the most recent grade points are used (even if they are less than the earlier attempts).",
           "b) A student on academic warning needs the approval of the Head of Department to register in desired courses. c) If, after a semester, the CGPA of a student is less than the required minimum, the Warning Count increases by one. d) If the Warning Count becomes three, admission of the student in the University is closed. e) If after receiving warning, CGPA improves and equals or exceeds the required minimum, the Warning Count is reset to zero. a) Must register for all such courses, in which the grade was F or U. b) Should register for all such courses, in which the grade was D, D+ or C-. c) Should not register for more than five courses. d) Students with warning count = 2 MUST not register for a new course. e) Parents/guardians are called to the campus for a consultative meeting with the HOD. f) Must obtain written approval from their Head of Department for each course that they register, add, drop or withdraw. g) Students studying under Honors Student's with an SGPA of 3.50 to 3.99 would be included in the Dean's List of Honors which shall be maintained in each campus at a prominent place to give recognition to their distinguished performance. The Dean's list will be issued and displayed after each semester and a recognitioncertificate will be issued. Student's name is also placed on the University's website. Only those students are included in the list who have completed the semester with regular course load prescribed in the study plan."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 32491.74
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 32491.74,
+        "lexical_support": 1.0
       },
       {
         "id": "g22",
@@ -2960,9 +2973,10 @@
           "first two weeks of the commencement of the semester. However, students admitted in First semester shall not be allowed to Add/Drop a course. Students are advised to attend all the classes of courses they intend to take during the semester. No add/drop requests will be entertained after the last date.",
           "first two weeks of the commencement of the semester. However, students admitted in First semester shall not be allowed to Add/Drop a course. Students are advised to attend all the classes of courses they intend to take during the semester. No add/drop requests will be entertained after the last date."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 8693.24
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 8693.24,
+        "lexical_support": 1.0
       },
       {
         "id": "g25",
@@ -3536,9 +3550,10 @@
           "Job Fair 2024 held at FAST NUCES Lahore on March 6th, 2024, proved to be a resounding success, marking a significant milestone in the academic and professional journey of the university's students. Organized by the CCS, this event attracted over 120 prestigious companies from various industries, each offering valuable opportunities to students from every semester. The bustling atmosphere of the fair buzzed with anticipation and excitement as students navigated through the array of booths and exhibitions, eager to explore the plethora of internship and job opportunities available to them. The fair boasted a diverse range of companies, ensuring that students from all fields of study had something to suit their interests and career aspirations.",
           "Job Fair 2024 held at FAST NUCES Lahore on March 6th, 2024, proved to be a resounding success, marking a significant milestone in the academic and professional journey of the university's students. Organized by the CCS, this event attracted over 120 prestigious companies from various industries, each offering valuable opportunities to students from every semester. The bustling atmosphere of the fair buzzed with anticipation and excitement as students navigated through the array of booths and exhibitions, eager to explore the plethora of internship and job opportunities available to them. The fair boasted a diverse range of companies, ensuring that students from all fields of study had something to suit their interests and career aspirations."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 14449.35
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 14449.35,
+        "lexical_support": 0.8947
       },
       {
         "id": "g31",
@@ -3648,9 +3663,10 @@
           "Intellectual Property Agreement (On Stamp paper) Parties This Intellectual Property Agreement (hereinafter referred to as the \u201cAgreement\u201d) is entered into on (the \u201cEffective Date\u201d), by and between : with an address of (hereinafter referred to as the \u201cUniversity\u2019\u2019) and with an address of (hereinafter referred to as the \u201cFaculty Member\u2019\u2019) (collectively referred to as the \u201cParties\u201d) Intellectual Property The Parties hereby agree that the University assigns IP rights to the Faculty Member of the IP titled: \u201d. For the initial fee of Rs for the duration of two years. The detailed description of the IP is attached in Annex-I. Intellectual Property includes, but is not limited to, trademarks, trade names, service marks, service mark registrations, service names, patents, patent rights, copyrights, inventions, licenses, approvals, governmental authorizations, trade secrets, algorithms, codes, inventions, processes, software, formulas, ideas, concepts and developments etc. Terms",
           "\u2022 Educate faculty about university research policy and process grant requests \u2022 Develop, maintain, and communicate pre and post-award administrative procedures for externally sponsored projects \u2022 Support faculty regarding contracts, progress reports, and other sponsor grants actions \u2022 Connect faculty and students with prospective industrial partners \u2022 Assist students, faculty and alumnus in pursuit of technological or social innovations \u2022 Mentor the promising start-ups during the initial period when they are most susceptible \u2022 Assist in patent filing and licensing \u2022 Keep web and social media presence to share the latest research, scholarship, and entrepreneurial opportunities"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 12520.2
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 12520.2,
+        "lexical_support": 0.8
       },
       {
         "id": "g33",
@@ -3716,7 +3732,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 11752.57
+        "latency_ms": 11752.57,
+        "lexical_support": 1.0
       },
       {
         "id": "h01",
@@ -3834,9 +3851,10 @@
           "b) A student on academic warning needs the approval of the Head of Department to register in desired courses. c) If, after a semester, the CGPA of a student is less than the required minimum, the Warning Count increases by one. d) If the Warning Count becomes three, admission of the student in the University is closed. e) If after receiving warning, CGPA improves and equals or exceeds the required minimum, the Warning Count is reset to zero. a) Must register for all such courses, in which the grade was F or U. b) Should register for all such courses, in which the grade was D, D+ or C-. c) Should not register for more than five courses. d) Students with warning count = 2 MUST not register for a new course. e) Parents/guardians are called to the campus for a consultative meeting with the HOD. f) Must obtain written approval from their Head of Department for each course that they register, add, drop or withdraw. g) Students studying under Honors Student's with an SGPA of 3.50 to 3.99 would be included in the Dean's List of Honors which shall be maintained in each campus at a prominent place to give recognition to their distinguished performance. The Dean's list will be issued and displayed after each semester and a recognitioncertificate will be issued. Student's name is also placed on the University's website. Only those students are included in the list who have completed the semester with regular course load prescribed in the study plan.",
           "\u2022 Encourage pragmatic research in the context of Pakistan\u2019s socio-economic needs \u2022 Identify and inform the faculty members about research opportunities \u2022 Facilitate joint research ventures and academic collaborations \u2022 Promote publication of research work being conducted in the University \u2022 Assist faculty in acquiring funds from international and national funding agencies \u2022 Promote entrepreneurship, technology - transfer and commercialization activities that support both local and national economies \u2022 Commercialize research in collaboration with industry \u2022 Arrange awareness seminars, symposia and workshops for the benefit of faculty and students"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 15575.79
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 15575.79,
+        "lexical_support": 0.8571
       },
       {
         "id": "h03",
@@ -3905,9 +3923,10 @@
           "weekly attendance in the registered courses and to immediately report the Academic Office of any discrepancies. Submission of late applications will not be entertained. # 9. Semester assignment, quiz, project, sessional grades are regularly upgraded and maintained by the respective course TA/Instructor and are available online. It is the responsibility of the student to check his/her grades and report any discrepancy to the Academic Office. Grades will not be changed if the student fails to report a grading discrepancy in an appropriate span of time.",
           "A student who misses a quiz or assignment is awarded zero marks in that quiz or assignment. However, for midterms and final examination there is a provision for a retake, in case of student's illness or serious accident or death in the immediate family. A Faculty Committee shall examine the request of the student for a repeat test/exam. If retake of final exam is allowed, it shall be held as soon as possible, but not later than one week before the start of next semester. The grade in the course should be finalized before the start of next semester, Retake exam fee is payable before the examination."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 36202.57
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 36202.57,
+        "lexical_support": 1.0
       },
       {
         "id": "h04",
@@ -4027,7 +4046,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 50811.89
+        "latency_ms": 50811.89,
+        "lexical_support": 1.0
       },
       {
         "id": "h06",
@@ -4230,10 +4250,33 @@
           "Discipline Students are expected to observe disciplinary standards of the University in all their dealings. Failure to meet these standards will require them to appear before a Department Disciplinary Committee (DDC)/Campus Disciplinary Committee (CDC), who may recommend a suitable action against the student. The action may amount to warning, suspension of studies for one or more semesters, expulsion from the University or disqualification from any academic honour such as award of gold medal, financial aid, scholarship, etc. Any of the following will call for a disciplinary action: 1. Violation of the rules and regulations of the University.",
           "Discipline Students are expected to observe disciplinary standards of the University in all their dealings. Failure to meet these standards will require them to appear before a Department Disciplinary Committee (DDC)/Campus Disciplinary Committee (CDC), who may recommend a suitable action against the student. The action may amount to warning, suspension of studies for one or more semesters, expulsion from the University or disqualification from any academic honour such as award of gold medal, financial aid, scholarship, etc. Any of the following will call for a disciplinary action: 1. Violation of the rules and regulations of the University."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 83070.3
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 83070.3,
+        "lexical_support": 0.7917
       }
     ]
+  },
+  "verdicts_by_id": {
+    "g01": "SUPPORTED",
+    "g03": "SUPPORTED",
+    "g04": "SUPPORTED",
+    "g05": "SUPPORTED",
+    "g06": "SUPPORTED",
+    "g08": "SUPPORTED",
+    "g09": "NOT_SUPPORTED",
+    "g12": "SUPPORTED",
+    "g15": "NOT_SUPPORTED",
+    "g18": "NOT_SUPPORTED",
+    "g20": "SUPPORTED",
+    "g21": "SUPPORTED",
+    "g24": "SUPPORTED",
+    "g39": "SUPPORTED",
+    "g32": "SUPPORTED",
+    "g33": "NOT_SUPPORTED",
+    "h02": "SUPPORTED",
+    "h03": "SUPPORTED",
+    "h05": "NOT_SUPPORTED",
+    "h08": "SUPPORTED"
   }
 }

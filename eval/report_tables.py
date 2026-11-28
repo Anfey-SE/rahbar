@@ -101,6 +101,7 @@ def build_report_tables(results_dir: Path) -> str:
             f"| Component | MRR | {comp.get('mrr')} |",
             f"| Component | nDCG@5 | {comp.get('ndcg_at_5')} |",
             f"| End-to-End | Faithfulness (3B judge) | {e2e.get('faithfulness')} |",
+            f"| End-to-End | Lexical support | {e2e.get('lexical_support')} |",
             f"| End-to-End | Abstention correctness | {e2e.get('abstention_correctness')} |",
             f"| End-to-End | Citation validity | {e2e.get('citation_validity')} |",
             f"| End-to-End | Latency p50 / p95 (ms) | {e2e.get('latency_p50_ms')} / {e2e.get('latency_p95_ms')} |",
@@ -153,16 +154,17 @@ def build_report_tables(results_dir: Path) -> str:
         lines.extend([
             "## Part C1 & E3: Collection Comparison",
             "",
-            "| Collection | R@3 | R@5 | MRR | nDCG@5 | Abstention | Cit Valid | p50 (ms) | p95 (ms) |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+            "| Collection | Golden Qs | R@3 | R@5 | MRR | nDCG@5 | Faith | LexSup | Abst | CitVal | p50 (ms) | p95 (ms) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ])
         for label, d in comp_rows:
             c = d["levels"]["component"]
             e = d["levels"]["e2e"]
             lines.append(
-                f"| {label} | {c.get('recall_at_3')} | {c.get('recall_at_5')} | "
-                f"{c.get('mrr')} | {c.get('ndcg_at_5')} | {e.get('abstention_correctness')} | "
-                f"{e.get('citation_validity')} | {e.get('latency_p50_ms')} | {e.get('latency_p95_ms')} |"
+                f"| {label} | {d.get('n_questions')} | {c.get('recall_at_3')} | {c.get('recall_at_5')} | "
+                f"{c.get('mrr')} | {c.get('ndcg_at_5')} | {e.get('faithfulness')} | {e.get('lexical_support')} | "
+                f"{e.get('abstention_correctness')} | {e.get('citation_validity')} | "
+                f"{e.get('latency_p50_ms')} | {e.get('latency_p95_ms')} |"
             )
         lines.append("")
 

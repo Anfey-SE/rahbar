@@ -12,7 +12,7 @@
 - At the **module level**, `nomic-embed-text` scored cleanly (`paraphrase_gap = 0.4324`, `max_determinism_diff = 0.0`).
 - Yet in **end-to-end / noise / drift**, two sharp disconnects appeared:
   1. **Typo noise:** Under 5% seeded character typos, `component.recall@5` dropped from `0.9000` to `0.7167` (`-18.3` points) even though the embedding model had strong paraphrase separation on clean text.
-  2. **E2E faithfulness judge (`0.0000`):** Even with `recall@5 = 0.9000` and `citation_validity = 0.9750–1.0000`, the `llama3.2:3b` zero-shot faithfulness judge returned `NOT_SUPPORTED` for all 24/26 answered questions (for example, `g01` answered `2.00` directly from clause `5.4` in the retrieved context). `[GUESS]` A 3B model prompted for a single-token verdict without few-shot examples or reasoning steps over-predicts `NOT_SUPPORTED`.
+  2. **E2E faithfulness judge (`0.5417` / `0.4615`):** Even with `recall@5 = 0.9000`, `citation_validity = 0.9750–1.0000`, and `lexical_support = 0.7547–0.8008`, the original zero-shot `llama3.2:3b` judge returned `0.0000` (`NOT_SUPPORTED` for every answered question). After improving the judge prompt (context-first, 2 few-shot examples, claim-only text, no truncation), faithfulness rose to `0.5417` (Run 1) and `0.4615` (Run 2), still well below `lexical_support`. `[GUESS]` A 3B model struggles with strict NLI entailment on paraphrased or multi-clause academic rules.
 
 ## (c) Did we archive or delete old versions, and what breaks if we delete?
 - We **archived** old versions (`status="archived"`, `superseded=True`, moving source copies to `/data/archive/`) rather than deleting them.
@@ -22,4 +22,4 @@
 
 ## (d) Which metric in the suite do we trust least, and why?
 - We trust **`e2e.faithfulness` (automated 3B LLM judge)** least.
-- On the baseline `rahbar` run, `llama3.2:3b` returned `NOT_SUPPORTED` on **24/24** answered questions in Run 1 and **26/26** in Run 2 (`faithfulness = 0.0000`), despite `citation_validity` being `0.9750–1.0000` and answers like `g01` (`"2.00"`) matching the retrieved text verbatim. `[GUESS]` A small 3B quantized model lacks the calibration to act as a reliable strict NLI judge, which is why human verification via `eval/judge_check_template.md` -> `eval/judge_check_done.md` (`judge-agreement`) is essential.
+- On the baseline `rahbar` run, the initial zero-shot `llama3.2:3b` judge returned `NOT_SUPPORTED` on **24/24** answered questions (`0.0000`). Even after re-judging with a context-first, 2-shot prompt (`eval/results/suite-20261128T120600Z.json`), `faithfulness` was `0.5417` in Run 1 and `0.4615` in Run 2 (`0.0802` gap between identical-seed runs), while transparent `lexical_support` scored `0.7547`–`0.8008`. `[GUESS]` A small 3B quantized model lacks the calibration to act as a reliable NLI judge, which is why human verification via `eval/judge_check_template.md` -> `eval/judge_check_done.md` (`judge-agreement`) is essential.

@@ -1308,14 +1308,15 @@
       ]
     },
     "e2e": {
-      "faithfulness": 0.0,
+      "faithfulness": 0.625,
       "abstention_correctness": null,
       "citation_validity": 1.0,
       "latency_p50_ms": 42737.94,
       "latency_p95_ms": 69330.6,
       "n_evaluated": 12,
       "n_answered": 8,
-      "n_unanswerable": 0
+      "n_unanswerable": 0,
+      "lexical_support": 1.0
     }
   },
   "details": {
@@ -1382,9 +1383,10 @@
           "b) A student on academic warning needs the approval of the Head of Department to register in desired courses. c) If, after a semester, the CGPA of a student is less than the required minimum, the Warning Count increases by one. d) If the Warning Count becomes three, admission of the student in the University is closed. e) If after receiving warning, CGPA improves and equals or exceeds the required minimum, the Warning Count is reset to zero. a) Must register for all such courses, in which the grade was F or U.",
           "Undergraduate Academic Rules and Regulations 2026 14 academic performance of the student. e) Students on 2 nd academic warning must NOT register for a new course, unless recommended by the HoD and approved by Controller of Examinations."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 69330.6
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 69330.6,
+        "lexical_support": 1.0
       },
       {
         "id": "g02",
@@ -1522,9 +1524,10 @@
           "Grade Point Average 5 Interpretation of Letter Grades 5 Grade Points 6 GPA Calculation 6",
           "Grade Point Average 5 Interpretation of Letter Grades 5 Grade Points 6 GPA Calculation 6"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 58526.18
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 58526.18,
+        "lexical_support": 1.0
       },
       {
         "id": "g04",
@@ -1588,9 +1591,10 @@
           "2.1 The Grade Point Average (GPA) provides a continuous scale for grades earned. Two types of averages are computed for the grades obtained by a student, the Semester Grade Point Average (SGPA) and the Cumulative Grade Point Average (CGPA). The SGPA indicates the GPA of courses completed in a semester, whereas the CGPA provides the cumulative GPA of all courses completed so far by a student.",
           "2.7 In CGPA calculation for the courses that have been repeated, only the most recent grade points are used, even if they are less than the earlier attempts. 2.8 \u201cW\u201d will be awarded for withdrawn courses. It will appear on the transcript. However, it will not affect the CGPA. 2.9 \u201cI\u201d is a temporary grade given for incomplete work. If it is not changed to an earned grade, it shall automatically convert to F grade after a fixed time set by the competent authority."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 57053.27
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 57053.27,
+        "lexical_support": 1.0
       },
       {
         "id": "g05",
@@ -1656,7 +1660,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 53166.53
+        "latency_ms": 53166.53,
+        "lexical_support": 1.0
       },
       {
         "id": "g06",
@@ -1828,9 +1833,10 @@
           "The start-up should be related to emerging technologies and should be aiming to commercialise the research of faculty members or research projects.",
           "\u2022 Educate faculty about university research policy and process grant requests \u2022 Develop, maintain, and communicate pre and post-award administrative procedures for externally sponsored projects \u2022 Support faculty regarding contracts, progress reports, and other sponsor grants actions \u2022 Connect faculty and students with prospective industrial partners \u2022 Assist students, faculty and alumnus in pursuit of technological or social innovations \u2022 Mentor the promising start-ups during the initial period when they are most susceptible \u2022 Assist in patent filing and licensing \u2022 Keep web and social media presence to share the latest research, scholarship, and entrepreneurial opportunities"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 38540.67
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 38540.67,
+        "lexical_support": 1.0
       },
       {
         "id": "g09",
@@ -1894,9 +1900,10 @@
           "Student must not have failed, repeated or withdrawn from a course in that semester If there are more than one student in the same position, the next position will automatically be vanished or moved down depending on the number of students in one position.",
           "5.11 If a student repeats a failed course, the new grade will be used for CGPA calculation, but if a student takes a new course in lieu of the course in which s/he failed, both the grades will be used for CGPA calculation."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 42737.94
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 42737.94,
+        "lexical_support": 1.0
       },
       {
         "id": "g10",
@@ -1962,7 +1969,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 40914.59
+        "latency_ms": 40914.59,
+        "lexical_support": 1.0
       },
       {
         "id": "g11",
@@ -2082,8 +2090,19 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 33620.42
+        "latency_ms": 33620.42,
+        "lexical_support": 1.0
       }
     ]
+  },
+  "verdicts_by_id": {
+    "g01": "SUPPORTED",
+    "g03": "SUPPORTED",
+    "g04": "SUPPORTED",
+    "g05": "NOT_SUPPORTED",
+    "g08": "SUPPORTED",
+    "g09": "SUPPORTED",
+    "g10": "NOT_SUPPORTED",
+    "g12": "NOT_SUPPORTED"
   }
 }

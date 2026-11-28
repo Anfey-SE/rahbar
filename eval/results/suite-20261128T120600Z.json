@@ -1315,14 +1315,15 @@
       ]
     },
     "e2e": {
-      "faithfulness": 0.0,
+      "faithfulness": 0.5417,
       "abstention_correctness": 1.0,
       "citation_validity": 0.975,
       "latency_p50_ms": 53562.75,
       "latency_p95_ms": 102209.91,
       "n_evaluated": 38,
       "n_answered": 24,
-      "n_unanswerable": 8
+      "n_unanswerable": 8,
+      "lexical_support": 0.7547
     },
     "noise": {
       "clean": {
@@ -1422,9 +1423,10 @@
           "b) A student on academic warning needs the approval of the Head of Department to register in desired courses. c) If, after a semester, the CGPA of a student is less than the required minimum, the Warning Count increases by one. d) If the Warning Count becomes three, admission of the student in the University is closed. e) If after receiving warning, CGPA improves and equals or exceeds the required minimum, the Warning Count is reset to zero. a) Must register for all such courses, in which the grade was F or U. b) Should register for all such courses, in which the grade was D, D+ or C-. c) Should not register for more than five courses. d) Students with warning count = 2 MUST not register for a new course. e) Parents/guardians are called to the campus for a consultative meeting with the HOD. f) Must obtain written approval from their Head of Department for each course that they register, add, drop or withdraw. g) Students studying under Honors Student's with an SGPA of 3.50 to 3.99 would be included in the Dean's List of Honors which shall be maintained in each campus at a prominent place to give recognition to their distinguished performance. The Dean's list will be issued and displayed after each semester and a recognitioncertificate will be issued. Student's name is also placed on the University's website. Only those students are included in the list who have completed the semester with regular course load prescribed in the study plan.",
           "4.4 A student under academic warning or probation: a) Must register for all such courses, in which the grade was F, provided these courses are being offered. b) Should register for all such courses, in which the grade was D, D+ or C-, provided these courses are being offered. c) Should not register for more than five courses. d) Parents/guardian will be called to the campus for a meeting with the HoD for sharing the unsatisfactory Undergraduate Academic Rules and Regulations 2026 14 academic performance of the student. e) Students on 2 nd academic warning must NOT register for a new course, unless recommended by the HoD and approved by Controller of Examinations."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 83852.55
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 83852.55,
+        "lexical_support": 1.0
       },
       {
         "id": "g02",
@@ -1562,9 +1564,10 @@
           "Each letter grade has corresponding numeric points. The points are used for calculating the Grade Point Average (GPA). Letter grades for BS & BBA programs: Gr ade Po ints Grade Points A+ 4.00 C+ 2.33 A 4.00 C 2.00 A- 3.67 C- 1.67 B+ 3.33 D+ 1.33 B 3.00 D 1.00 B- 2.67 F 0.00 I and W grades are not used in computing GPA. The I grade is replaced by the earned grade on completion of course requirements. It converts to F grade during the next semester if course requirements are not completed. CN (continue Research) grade is allowed only once in MS Thesis-II and in each of PhD Thesis I/II/III/IV. S (Satisfactory) or U (Unsatisfactory) is awarded for PhD Thesis work only and is not considered in GPA calculation. Letter grades for MS & MBA programs: Gr ade Po ints Grade Points A+ 4.00 B- 2.67 A 4.00 C+ 2.33 A- 3.67 C 2.00 B+ 3.33 F 1.00 B 3.00 Letter grades for PhD programs: A+ 4.00 B 3.00 A 4.00 B- 2.67 A- 3.67 F 0.00 B+ 3.33 The following letter grades are common to all degree programs: Grade Points Interpretation FA 0.00 Fail (attendance shortage) I - Incomplete",
           "2.2 Interpretation of Letter Grades is as follows: Grade Interpretation A+ Outstanding A, A- Excellent B+, B, B- Good C+, C Adequate C-, D+, D Pass, the student may repeat the course F Fail FA Fail due to shortage of attendance I Incomplete"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 72549.47
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 72549.47,
+        "lexical_support": 0.9286
       },
       {
         "id": "g04",
@@ -1684,7 +1687,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 45405.34
+        "latency_ms": 45405.34,
+        "lexical_support": 1.0
       },
       {
         "id": "g06",
@@ -1763,9 +1767,10 @@
           "The guidelines for the use of Generative AI at University are designed to ensure responsible and effective utilization by both students and faculty. Authorized users, including students and faculty members, are granted access to Generative AI tools upon meeting specified criteria and undergoing appropriate training. Access procedures entail obtaining permissions and credentials through designated channels, with access levels tailored to the specific roles and responsibilities of users. Acceptable use policies outline the intended educational purposes for which Generative AI tools may be utilized, emphasizing the importance of ethical and lawful conduct in all interactions. Prohibited activities encompass behaviors such as plagiarism, unauthorized data manipulation, or any other misuse of Generative AI Undergraduate Academic Rules and Regulations 2026 37 4) The University will ensure academic rigor and integrity are upheld, preserving high academic standards and credibility, even with the integration of AI tools, by implementing comprehensive guidelines. 5) The University will work collaboratively to share best practices as technology and its application in education evolve, ensuring continuous improvement and innovation in teaching and learning practices through shared knowledge and experiences. 6) Promoting innovation and creativity in curriculum development and assessment design by incorporating Generative AI technologies will lead to the creation of dynamic and adaptive educational resources tailored to individual student needs.",
           "The unacceptable use of Generative AI software broadly falls in line with other examples of academic misconduct that exist outside of Generative AI space. Students using the technology to simply circumvent the requirements of an assessment or using it to create entire assessments that they then disguise as their own original work is not acceptable. The requirement to declare, cite, reference and reflect on the use of Generative AI is designed to prevent students from simply using the technology to create assessments that they then claim as their own, and a student that refuses to declare how they have used the technology, does not cite it, reference it or reflect on its outputs may be attempting to hide the fact that the work is not their own. If staff suspect that students have used Generative AI in unacceptable ways, they may use the Turnitin detector score to help them identify how much of a document may have been written using AI. Some examples of misuse of Generative AI may include, but are not necessarily limited to: 1) Students generating an entire assignment submission and passing it off as their own work. 2) Submitting content generated by Generative AI tools without appropriate and correctly presented acknowledgement and citation of the source(s). 3) Using tools which paraphrase text to pass off the work of another person (including another student), organization, or content generated by artificial intelligence as the student\u2019s own. 4) Using manual or machine translation to translate the work of another person (including another student) or organization originally developed in a language other than English without appropriate and correctly presented acknowledgement and citation of the original source. 5) Submitting assessed work where the use of Generative AI has been cited, but the prompt given is in contravention of good academic practice e.g. \"write a literature review on climate change for my research paper.\" All work submitted must be the student\u2019s own. 6) Using tools in any other way that conflicts with the standards articulated (1) in degree level guidance or (2) in semester level guidance or (3) in the instructions you were given for the specific piece of assessed work."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 102209.91
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 102209.91,
+        "lexical_support": 0.8125
       },
       {
         "id": "g07",
@@ -1883,9 +1888,10 @@
           "\u2022 Educate faculty about university research policy and process grant requests \u2022 Develop, maintain, and communicate pre and post-award administrative procedures for externally sponsored projects \u2022 Support faculty regarding contracts, progress reports, and other sponsor grants actions \u2022 Connect faculty and students with prospective industrial partners \u2022 Assist students, faculty and alumnus in pursuit of technological or social innovations \u2022 Mentor the promising start-ups during the initial period when they are most susceptible \u2022 Assist in patent filing and licensing \u2022 Keep web and social media presence to share the latest research, scholarship, and entrepreneurial opportunities",
           "PROFORMA (Start-up - Faculty Entrepreneurship Form) SECTION - I Primary Applicant\u2019s Information Full Name: | Designation: Highest Qualification: Department: Campus: Date of Joining: Employee No: Email: Cell No: SECTION - II Startup details Commercialization aims of the start-up (one-to two line description of what is the intent of the startup) Research outputs /technologies/ products x that the start-up aims 3. to commercialize 4. (bullet points) : Proposed start-up Name: Designation of primary applicant in the proposed start-up Beal | 1Name Designation in start-up: Other NUCES faculty i. Name & members / staff involved in the start-up Designation in start-up: ames Emp No:"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 128327.08
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 128327.08,
+        "lexical_support": 0.898
       },
       {
         "id": "g09",
@@ -2005,7 +2011,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 39475.17
+        "latency_ms": 39475.17,
+        "lexical_support": 1.0
       },
       {
         "id": "g11",
@@ -2071,7 +2078,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 56555.51
+        "latency_ms": 56555.51,
+        "lexical_support": 1.0
       },
       {
         "id": "g12",
@@ -2135,9 +2143,10 @@
           "7.9 The University awards medal and a certificate to those students of BBA & BS programs who are among the top three in their department at the end of each regular semester. 7.10 Eligibility for the medals and certificate is as follows: Undergraduate Academic Rules and Regulations 2026 26 a) Student must have passed the standard courses (core and elective), labs and final year projects of the degree offered by the department in a semester to a batch with a specified number of total credit hours b) Student must not have failed, repeated or withdrawn from a course in that semester. Only those students are included in this list who have completed the semester with regular course load prescribed in the study plan c) Position is determined by the GPA earned in that semester. d) Student must have earned GPA of 3.00 or higher in that semester. 7.11 A student registering for less or more credit hours than the total specified number of credit hours shall not be eligible for the position medal 7.12 If there are more than one student on same position, the next position will automatically be vanished or moved down depending on number of students on one position. Undergraduate Academic Rules and Regulations 2026 27 a) Student must have passed the standard courses (core and elective), labs and final year projects of the degree offered by the department in a semester to a batch with a specified number of total credit hours b) Student must not have failed, repeated or withdrawn from a course in that semester. Only those students are included in this list who have completed the semester with regular course load prescribed in the study plan c) Position is determined by the GPA earned in that semester. d) Student must have earned GPA of 3.00 or higher in that semester. 7.11 A student registering for less or more credit hours than the total specified number of credit hours shall not be eligible for the position medal 7.12 If there are more than one student on same position, the next position will automatically be vanished or moved down depending on number of students on one position.",
           "3.1 Admission to a degree program is granted purely on merit. 3.2 The merit for admission is determined through admission test and past academic record. 3.3 New admissions in undergraduate programs are normally conducted once in an academic year, that is, before the commencement of Fall semester. 3.4 Concurrent admission in more than one degree programs at any institution including FAST-NUCES is not allowed. Admission with Credit Transfer from another University 3.5 Any student with credits earned at other institution(s), under formally accredited programs, aspiring for admission into a degree program at FAST-NUCES, must qualify the merit so determined by the admission test for that year for the respective degree program. 3.6 The relevance / compatibility / validity of the curriculum/contents studied at previous institution is determined against the curriculum and contents of the relevant courses taught at FAST-NUCES. 3.7 Exemption of courses studied at another University cannot be given to more than 50% of the total credit hours of the degree program. Undergraduate Academic Rules and Regulations 2026 9"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 58776.45
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 58776.45,
+        "lexical_support": 1.0
       },
       {
         "id": "g13",
@@ -2311,7 +2320,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 48604.76
+        "latency_ms": 48604.76,
+        "lexical_support": 0.0
       },
       {
         "id": "g16",
@@ -2377,7 +2387,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 55301.78
+        "latency_ms": 55301.78,
+        "lexical_support": 1.0
       },
       {
         "id": "g17",
@@ -2502,7 +2513,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 32187.9
+        "latency_ms": 32187.9,
+        "lexical_support": 0.0
       },
       {
         "id": "g19",
@@ -2568,7 +2580,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 44298.26
+        "latency_ms": 44298.26,
+        "lexical_support": 0.0
       },
       {
         "id": "g20",
@@ -2632,9 +2645,10 @@
           "7.3 Students earning an SGPA of 4.00 with at least 30 credit hours shall be included in a prestigious list called Rector\u2019s List of Undergraduate Academic Rules and Regulations 2026 25 7.1 Following awards have been approved to honor outstanding students of the University. These medals will be awarded to position holders of each degree program upon graduation at each campus. To qualify for the medal, minimum CGPA required is 3.00 for undergraduate programs: a) Agha Hasan Abedi Gold Medal awarded for First position b) Mahboob ul Haq Silver Medal awarded for Second position c) Akhlaque Hussain Bronze Medal awarded for Third position 7.2 Students earning high CGPA as below would have the following distinguishing remarks on their degrees: a) CGPA of 3.90 or more Suma cum laude b) CGPA from 3.75 to 3.89 Magna cum laude c) CGPA from 3.60 to 3.74 Cum laude",
           "Awards and the Honor System 24 Rector\u2019s List of Honors 24 Dean's List of Honors 25 Top three position holders in bachelor\u2019s degree programs 25"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 44561.26
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 44561.26,
+        "lexical_support": 1.0
       },
       {
         "id": "g21",
@@ -2700,7 +2714,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 53562.75
+        "latency_ms": 53562.75,
+        "lexical_support": 0.0
       },
       {
         "id": "g22",
@@ -2833,9 +2848,10 @@
           "any of the above four categories b) Students can repeat only such courses, in which they has registered in a previous semester and was awarded a letter grade. c) The contact hours per week during the Summer Semester will be doubled to ensure that the course is completely taught in summer (with half the duration as compared to a regular semester). d) Research courses or projects will not be offered. e) A student will be allowed to repeat a maximum of 2 courses (with associated labs if any). f) 80% attendance rule shall a p p l y t o s u m m e r courses/labs. g) A student can withdraw from a summer course on or before the last day of classes. h) Summer courses cannot be dropped; hence, fee is neither refunded nor carried forward to next semester(s). i) Financial assistance, scholarship or fee concession is not available in summer semester. j) A minimum of TEN (10) students should register in a summer course. Otherwise, the course shall be dropped. k) W a r n i n g C o u n t i s incremented/decremented in summer semester. l) A student can study summer semester in another campus, provided that the parent campus is not offering that course. Student must obtain, in writing, prior permission from Director of the parent campus.",
           "1.21 Students are required to maintain 100% attendance in lectures, labs, tutorials, seminars and discussions as prescribed by the course instructor. Absence of a maximum of 20% of the total attendance may be condoned by the HoD for genuine reasons, such as illness, etc. 1.22 Failure to meet attendance requirements in a course will render the student ineligible to appear in the final examination of the concerned course. Consequently, the student will be assigned F/A grade in the course."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 83931.8
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 83931.8,
+        "lexical_support": 0.75
       },
       {
         "id": "g24",
@@ -2899,9 +2915,10 @@
           "1.2 Academic Year of the University starts in August/September and ends in May/June of the subsequent year. 1.3 There are two regular semesters, namely, Fall and Spring, in an academic year. 1.4 Fall semester starts in August/September and ends in December/January. 1.5 Spring Semester starts in January/February and ends in May/June. 1.6 A regular semester is spread over 16 weeks of teaching, one makeup week and 2 weeks of final examinations.",
           "1.2 Academic Year of the University starts in August/September and ends in May/June of the subsequent year. 1.3 There are two regular semesters, namely, Fall and Spring, in an academic year. 1.4 Fall semester starts in August/September and ends in December/January. 1.5 Spring Semester starts in January/February and ends in May/June. 1.6 A regular semester is spread over 16 weeks of teaching, one makeup week and 2 weeks of final examinations."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 47085.61
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 47085.61,
+        "lexical_support": 1.0
       },
       {
         "id": "g25",
@@ -2965,9 +2982,10 @@
           "4.1 The recommended course registration procedure is as follows: a) Clear all previous fees and dues before registration. b) Register online. c) Pay semester fees by the due date. 4.2 In a regular (Fall and Spring) semester, students without academic warning are expected to take courses prescribed in the prospectus. 4.3 The normal course load is 5 courses. A final year student may register in one additional course (inclusive of Final Year Project-FYP).",
           "i) Academic Warning I/II ii) Graduating iii) Eligible for registering FYP-I in Fall by earning minimum required credits in the summer iv) Eligible for registering a Registration of a student is course/lab in Fall by passing suspended in any of the its pre-requisite in summer following situations: a) Any course(s) offered can a) On the recommendations of only be a repeat course. No the Disciplinary Committee new courses are allowed for"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 51449.17
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 51449.17,
+        "lexical_support": 0.875
       },
       {
         "id": "g26",
@@ -3266,9 +3284,10 @@
           "5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs. 5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one. 5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed. Undergraduate Academic Rules and Regulations 2026 19 5.1 The performance of students is assessed during the semester through midterm exams, assignments, quizzes, case studies or any other method considered appropriate by the course instructor and the University and communicated to the students at the start of a course. 5.2 The semester work will normally contribute 50% towards the final grade, while the final examination will contribute the remaining 50% of the total marks. A letter grade will be awarded to each student based on his/her overall academic performance in a course. 5.3 Any deviation from Rule 5.2 above if necessitated by the nature of course will be made with the approval of Dean of the Faculty.",
           "a) At the end of every semester (including summer semester), warning is issued if the CGPA of a student is less than the minimum required for graduation. Minimum CGPA required to avoid academic warning: BS/BBA programs 2.00 MS/MBA programs 2.50 PhD programs 3.00"
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 57252.72
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 57252.72,
+        "lexical_support": 1.0
       },
       {
         "id": "h02",
@@ -3337,9 +3356,10 @@
           "Awards and the Honor System 24 Rector\u2019s List of Honors 24 Dean's List of Honors 25 Top three position holders in bachelor\u2019s degree programs 25",
           "7.6 Students with an SGPA of 3.50 to 3.99 would be included in The Dean's List of Honors which shall be maintained in each campus at a prominent place to give recognition to their distinguished performance. 7.7 The Dean's list will be issued and displayed after each semester and a recognition certificate will be issued. Student\u2019s name is also placed on the University\u2019s website. 7.8 Only those students are included in this list who have completed the semester with regular course load prescribed in the study plan."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 40284.08
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 40284.08,
+        "lexical_support": 1.0
       },
       {
         "id": "h03",
@@ -3403,9 +3423,10 @@
           "answer book out of the examination hall. # 10. During examination, do not talk or whisper, turn your eyes or head away from your own answer book. Any evidence of cheating will earn you \u201cF\u201d grade as minimum penalty.",
           "any academic exercise. 8.9 Buying, selling, bartering, or in any other fashion obtaining or distributing material to be used fraudulently as part of any academic exercise. Other Academic Violations: Falsifying or fabricating data, records, or any information relevant to the student's participation in any course or academic exercise or tampering with such information as collected or distributed by a teacher. Examples of academic misconduct include, but are not limited to the following: 8.10 Falsifying, or attempting to falsify attendance records, graded exercises of any kind, or any information or document that is relevant to smooth operation of the academic system. Undergraduate Academic Rules and Regulations 2026 29 8.6 Deception or providing false information to a teacher concerning a formal academic exercise, e.g., giving false excuse for missing a deadline or falsely claiming to have submitted work. Plagiarism: Deliberately presenting work, words, ideas, theories, etc., derived in whole or in part from a source external to the student as though they are the student's own efforts. Examples of plagiarism include, but are not limited to the following: 8.7 Failing to use proper citations as acknowledgment of the true source of information presented in a paper, assignment, or any other academic exercise. 8.8 Presenting any work completed in whole or in part by any individual, group or organization other than the student, as though the work is the student's own, in any academic exercise. 8.9 Buying, selling, bartering, or in any other fashion obtaining or distributing material to be used fraudulently as part of any academic exercise. Other Academic Violations: Falsifying or fabricating data, records, or any information relevant to the student's participation in any course or academic exercise or tampering with such information as collected or distributed by a teacher. Examples of academic misconduct include, but are not limited to the following: 8.10 Falsifying, or attempting to falsify attendance records, graded exercises of any kind, or any information or document that is relevant to smooth operation of the academic system. 8.11 Inventing, fabricating, or falsifying data as part of completion of any academic exercise. 8.12 Bribery or paid services. Giving assignment answers or test answers for money. 8.13 Sabotaging or acting to prevent others from completing their work. This includes cutting pages out of library books or willfully disrupting the experiments of others."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 81324.43
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 81324.43,
+        "lexical_support": 1.0
       },
       {
         "id": "h04",
@@ -3471,7 +3492,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 36173.93
+        "latency_ms": 36173.93,
+        "lexical_support": 0.0
       },
       {
         "id": "h05",
@@ -3547,7 +3569,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 81872.97
+        "latency_ms": 81872.97,
+        "lexical_support": 1.0
       },
       {
         "id": "h06",
@@ -3613,7 +3636,8 @@
         ],
         "judge_verdict": "NOT_SUPPORTED",
         "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 31877.07
+        "latency_ms": 31877.07,
+        "lexical_support": 1.0
       },
       {
         "id": "h07",
@@ -3736,10 +3760,37 @@
           "guidelines. Final decision rests with the Campus Committee and the Campus Director. Undergraduate Academic Rules and Regulations 2026 34",
           "Discipline Students are expected to observe disciplinary standards of the University in all their dealings. Failure to meet these standards will require them to appear before a Department Disciplinary Committee (DDC)/Campus Disciplinary Committee (CDC), who may recommend a suitable action against the student. The action may amount to warning, suspension of studies for one or more semesters, expulsion from the University or disqualification from any academic honour such as award of gold medal, financial aid, scholarship, etc. Any of the following will call for a disciplinary action: 1. Violation of the rules and regulations of the University."
         ],
-        "judge_verdict": "NOT_SUPPORTED",
-        "judge_raw": "NOT_SUPPORTED",
-        "latency_ms": 80460.83
+        "judge_verdict": "SUPPORTED",
+        "judge_raw": "SUPPORTED",
+        "latency_ms": 80460.83,
+        "lexical_support": 0.8485
       }
     ]
+  },
+  "verdicts_by_id": {
+    "g01": "SUPPORTED",
+    "g03": "SUPPORTED",
+    "g05": "NOT_SUPPORTED",
+    "g06": "SUPPORTED",
+    "g08": "SUPPORTED",
+    "g10": "NOT_SUPPORTED",
+    "g11": "NOT_SUPPORTED",
+    "g12": "SUPPORTED",
+    "g15": "NOT_SUPPORTED",
+    "g16": "NOT_SUPPORTED",
+    "g18": "NOT_SUPPORTED",
+    "g19": "NOT_SUPPORTED",
+    "g20": "SUPPORTED",
+    "g21": "NOT_SUPPORTED",
+    "g23": "SUPPORTED",
+    "g24": "SUPPORTED",
+    "g25": "SUPPORTED",
+    "h01": "SUPPORTED",
+    "h02": "SUPPORTED",
+    "h03": "SUPPORTED",
+    "h04": "NOT_SUPPORTED",
+    "h05": "NOT_SUPPORTED",
+    "h06": "NOT_SUPPORTED",
+    "h08": "SUPPORTED"
   }
 }
