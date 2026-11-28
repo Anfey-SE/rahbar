@@ -10,12 +10,14 @@ import random
 import re
 import time
 import urllib.request
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
 
+from .e2e import ollama_judge, run_e2e_level, write_judge_template
 from .metrics import aggregate_component_metrics, score_question
 from .module_noise import apply_typos, run_module_level, run_noise_condition
 
@@ -43,6 +45,8 @@ class ComponentRetriever(Protocol):
     def embed_text(self, text: str) -> list[float]: ...
 
     def sample_documents(self, limit: int = 50) -> list[str]: ...
+
+    def fetch_chunks_by_ids(self, chunk_ids: list[str]) -> list[str]: ...
 
 
 def _hash_embed(text: str, dim: int = 768) -> list[float]:
@@ -101,6 +105,13 @@ class ChromaComponentRetriever:
         res = self.collection.get(limit=limit, include=["documents"])
         docs = res.get("documents") or []
         return [str(d) for d in docs if d]
+
+    def fetch_chunks_by_ids(self, chunk_ids: list[str]) -> list[str]:
+        if not chunk_ids:
+            return []
+        res = self.collection.get(ids=chunk_ids, include=["documents"])
+        id_to_doc = dict(zip(res.get("ids") or [], res.get("documents") or []))
+        return [str(id_to_doc.get(cid, "")) for cid in chunk_ids if cid in id_to_doc]
 
     def _embed(self, text: str) -> list[float]:
         if self.embed_provider == "hash" or self.embed_model == "hash-768":
@@ -299,6 +310,34 @@ def _format_markdown_summary(result: dict[str, Any]) -> str:
                     f"| {cond} | {c['recall_at_3']:.4f} | {c['recall_at_5']:.4f} | {c['mrr']:.4f} | {c['ndcg_at_5']:.4f} |"
                 )
         lines.append("")
+    e2e = result["levels"].get("e2e") or {}
+    if e2e.get("faithfulness") is not None:
+        lines.extend([
+            "## End-to-End Level (API + Judge)",
+            "",
+            "| Metric | Value |",
+            "| --- | --- |",
+            f"| Faithfulness | {e2e['faithfulness']:.4f} |",
+            f"| Abstention correctness | {e2e.get('abstention_correctness')} |",
+            f"| Citation validity | {e2e['citation_validity']:.4f} |",
+            f"| Latency p50 (ms) | {e2e['latency_p50_ms']} |",
+            f"| Latency p95 (ms) | {e2e['latency_p95_ms']} |",
+            f"| Answered / Evaluated | {e2e.get('n_answered')} / {e2e.get('n_evaluated')} |",
+            "",
+        ])
+    rep = result.get("repeat_diff")
+    if rep:
+        lines.extend([
+            "## Stochasticity (--repeat 2 Absolute Differences)",
+            "",
+            "| Metric | Run 1 | Run 2 | Abs Diff |",
+            "| --- | --- | --- | --- |",
+        ])
+        for mname, vals in rep.items():
+            lines.append(
+                f"| {mname} | {vals['run_1']} | {vals['run_2']} | {vals['abs_diff']} |"
+            )
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -314,6 +353,10 @@ def run_suite(
     pairs_path: Path | None = None,
     noise_retriever: ComponentRetriever | None = None,
     run_noise: bool = False,
+    run_e2e: bool = False,
+    e2e_limit: int | None = None,
+    judge_template_path: Path | None = None,
+    judge_fn: Callable[[str, list[str], str], tuple[str, str]] | None = None,
 ) -> tuple[dict[str, Any], Path, Path]:
     """Execute the evaluation suite and write JSON + Markdown outputs."""
     random.seed(seed)
@@ -473,6 +516,38 @@ def run_suite(
             "delta_ndcg_at_5": round(typos_res["ndcg_at_5"] - clean_summary["ndcg_at_5"], 4),
         }
 
+    e2e_metrics: dict[str, Any] = {
+        "faithfulness": None,
+        "abstention_correctness": None,
+        "citation_validity": None,
+        "latency_p50_ms": None,
+        "latency_p95_ms": None,
+    }
+    e2e_details: list[dict[str, Any]] | None = None
+    if run_e2e:
+        e2e_questions = [
+            q for q in selected if not (q.get("requires_batch") == "B" and not batch_b_present)
+        ]
+        ollama_url = os.environ.get("OLLAMA_URL", "http://172.21.64.1:11434")
+        judge_model = str(config_section.get("llm_model") or "llama3.2:3b")
+        active_judge = judge_fn or (
+            lambda q_txt, ctxs, ans: ollama_judge(
+                q_txt, ctxs, ans, ollama_url=ollama_url, model=judge_model, seed=seed
+            )
+        )
+        e2e_out = run_e2e_level(
+            questions=e2e_questions,
+            api_url=api_url,
+            fetch_chunks_fn=retriever.fetch_chunks_by_ids,
+            judge_fn=active_judge,
+            http_client=http_client,
+            max_questions=e2e_limit,
+        )
+        e2e_metrics = e2e_out["metrics"]
+        e2e_details = e2e_out["details"]
+        if judge_template_path is not None:
+            write_judge_template(e2e_details, judge_template_path)
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     elapsed = round(time.perf_counter() - started, 2)
 
@@ -486,13 +561,7 @@ def run_suite(
             "n_evaluated": agg["n_evaluated"],
             "per_question": per_question,
         },
-        "e2e": {
-            "faithfulness": None,
-            "abstention_correctness": None,
-            "citation_validity": None,
-            "latency_p50_ms": None,
-            "latency_p95_ms": None,
-        },
+        "e2e": e2e_metrics,
     }
     if noise_metrics is not None:
         levels_dict["noise"] = noise_metrics
@@ -509,6 +578,8 @@ def run_suite(
         "skipped": skipped,
         "levels": levels_dict,
     }
+    if e2e_details is not None:
+        result["details"] = {"e2e": e2e_details}
 
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / f"suite-{ts}.json"
@@ -521,3 +592,30 @@ def run_suite(
     md_path.write_text(_format_markdown_summary(result), encoding="utf-8")
 
     return result, json_path, md_path
+
+
+def compute_repeat_diff(r1: dict[str, Any], r2: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Compute per-metric absolute differences between two suite runs."""
+    diffs: dict[str, dict[str, Any]] = {}
+    pairs = [
+        ("module.paraphrase_gap", r1["levels"]["module"].get("paraphrase_gap"), r2["levels"]["module"].get("paraphrase_gap")),
+        ("module.embed_ms_per_chunk", r1["levels"]["module"].get("embed_ms_per_chunk"), r2["levels"]["module"].get("embed_ms_per_chunk")),
+        ("module.max_determinism_diff", r1["levels"]["module"].get("max_determinism_diff"), r2["levels"]["module"].get("max_determinism_diff")),
+        ("component.recall_at_3", r1["levels"]["component"].get("recall_at_3"), r2["levels"]["component"].get("recall_at_3")),
+        ("component.recall_at_5", r1["levels"]["component"].get("recall_at_5"), r2["levels"]["component"].get("recall_at_5")),
+        ("component.mrr", r1["levels"]["component"].get("mrr"), r2["levels"]["component"].get("mrr")),
+        ("component.ndcg_at_5", r1["levels"]["component"].get("ndcg_at_5"), r2["levels"]["component"].get("ndcg_at_5")),
+        ("e2e.faithfulness", r1["levels"]["e2e"].get("faithfulness"), r2["levels"]["e2e"].get("faithfulness")),
+        ("e2e.abstention_correctness", r1["levels"]["e2e"].get("abstention_correctness"), r2["levels"]["e2e"].get("abstention_correctness")),
+        ("e2e.citation_validity", r1["levels"]["e2e"].get("citation_validity"), r2["levels"]["e2e"].get("citation_validity")),
+        ("e2e.latency_p50_ms", r1["levels"]["e2e"].get("latency_p50_ms"), r2["levels"]["e2e"].get("latency_p50_ms")),
+        ("e2e.latency_p95_ms", r1["levels"]["e2e"].get("latency_p95_ms"), r2["levels"]["e2e"].get("latency_p95_ms")),
+    ]
+    for name, v1, v2 in pairs:
+        if v1 is not None and v2 is not None:
+            diffs[name] = {
+                "run_1": v1,
+                "run_2": v2,
+                "abs_diff": round(abs(float(v2) - float(v1)), 6),
+            }
+    return diffs

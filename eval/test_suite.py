@@ -50,6 +50,9 @@ class FakeRetriever:
     def sample_documents(self, limit: int = 50) -> list[str]:
         return [f"Sample chunk text {i}" for i in range(limit)]
 
+    def fetch_chunks_by_ids(self, chunk_ids: list[str]) -> list[str]:
+        return [f"Context for {cid}" for cid in chunk_ids]
+
 
 def _mock_http_client(
     reported_collection: str = "ragops_demo",
@@ -330,3 +333,71 @@ def test_module_and_noise_offline(tmp_path: Path) -> None:
     import random
     noisy = apply_typos("What is the minimum attendance?", rate=0.05, rng=random.Random(42))
     assert noisy != "What is the minimum attendance?"
+
+
+def test_e2e_and_judge_agreement_offline(tmp_path: Path) -> None:
+    from eval.suite.e2e import compute_judge_agreement, run_e2e_level, write_judge_template
+
+    def api_handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/ask":
+            assert request.headers.get("x-eval-run") == "1"
+            body = json.loads(request.content.decode("utf-8"))
+            if "library" in body["question"]:
+                return httpx.Response(
+                    200,
+                    json={
+                        "request_id": "req-2",
+                        "answer": "Not covered in corpus.",
+                        "citations": [],
+                        "answered_from_context": False,
+                        "confidence": "low",
+                        "retrieved": [],
+                        "provider": "stub",
+                    },
+                )
+            return httpx.Response(
+                200,
+                json={
+                    "request_id": "req-1",
+                    "answer": "80% attendance required.",
+                    "citations": [{"source": "a.pdf", "section": "1.21", "page": 10}],
+                    "answered_from_context": True,
+                    "confidence": "high",
+                    "retrieved": [
+                        {
+                            "chunk_id": "c1",
+                            "source": "a.pdf",
+                            "section": "1.21",
+                            "page": 10,
+                            "score": 0.9,
+                        }
+                    ],
+                    "provider": "stub",
+                },
+            )
+        return httpx.Response(404)
+
+    client = httpx.Client(transport=httpx.MockTransport(api_handler))
+    qs = [
+        {"id": "g01", "question": "Attendance?", "type": "answerable", "must_abstain": False},
+        {"id": "g26", "question": "What library hours?", "type": "unanswerable", "must_abstain": True},
+    ]
+    e2e_res = run_e2e_level(
+        questions=qs,
+        api_url="http://mock-api",
+        fetch_chunks_fn=lambda ids: ["80% attendance is required."],
+        judge_fn=lambda q, ctx, ans: ("SUPPORTED", "SUPPORTED"),
+        http_client=client,
+    )
+    assert e2e_res["metrics"]["faithfulness"] == 1.0
+    assert e2e_res["metrics"]["abstention_correctness"] == 1.0
+    assert e2e_res["metrics"]["citation_validity"] == 1.0
+
+    tpl = tmp_path / "judge_check_template.md"
+    n_tpl = write_judge_template(e2e_res["details"], tpl)
+    assert n_tpl == 1
+    done = tmp_path / "judge_check_done.md"
+    done.write_text(tpl.read_text(encoding="utf-8").replace("HUMAN: Y or N", "HUMAN: Y"), encoding="utf-8")
+    rep = compute_judge_agreement(done, tmp_path / "judge-agreement.json")
+    assert rep["agreement_rate"] == 1.0
+    assert rep["confusion_matrix"]["judge_supported_human_yes"] == 1
