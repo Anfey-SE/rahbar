@@ -1,0 +1,13 @@
+# Comparison: `rahbar` (baseline) vs `ragops_demo` (candidate)
+
+| Metric | Baseline | Candidate | Abs Diff | Rel Diff | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| component.recall_at_3 | 0.85 | 0.2353 | -0.6147 | -72.32% | worse |
+| component.recall_at_5 | 0.9 | 0.2353 | -0.6647 | -73.86% | worse |
+| component.mrr | 0.6972 | 0.1863 | -0.5109 | -73.28% | worse |
+| component.ndcg_at_5 | 0.7443 | 0.1989 | -0.5454 | -73.28% | worse |
+| e2e.faithfulness | 0.0 | 0.0 | +0.0000 | n/a | same |
+| e2e.abstention_correctness | 1.0 | 0.9231 | -0.0769 | -7.69% | worse |
+| e2e.citation_validity | 0.975 | 1.0 | +0.0250 | +2.56% | better |
+| e2e.latency_p50_ms | 53562.75 | 21908.36 | -31654.3900 | -59.10% | better |
+| e2e.latency_p95_ms | 102209.91 | 50811.89 | -51398.0200 | -50.29% | better |
