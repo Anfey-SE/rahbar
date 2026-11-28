@@ -10,7 +10,12 @@ import time
 from pathlib import Path
 
 from .e2e import compute_judge_agreement
-from .runner import ChromaComponentRetriever, _format_markdown_summary, compute_repeat_diff, run_suite
+from .runner import (
+    ChromaComponentRetriever,
+    _format_markdown_summary,
+    compute_repeat_diff,
+    run_suite,
+)
 
 
 def _run_judge_agreement(argv: list[str]) -> int:
