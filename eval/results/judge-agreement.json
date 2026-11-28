@@ -1,0 +1,133 @@
+{
+  "n_labeled": 24,
+  "agreed": 12,
+  "agreement_rate": 0.5,
+  "confusion_matrix": {
+    "judge_supported_human_yes": 10,
+    "judge_supported_human_no": 3,
+    "judge_not_supported_human_yes": 9,
+    "judge_not_supported_human_no": 2
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g03",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g05",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g06",
+      "judge": "SUPPORTED",
+      "human": "N"
+    },
+    {
+      "id": "g08",
+      "judge": "SUPPORTED",
+      "human": "N"
+    },
+    {
+      "id": "g10",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g11",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g12",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g15",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g16",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g18",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g19",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g20",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g21",
+      "judge": "NOT_SUPPORTED",
+      "human": "N"
+    },
+    {
+      "id": "g23",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g24",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "g25",
+      "judge": "SUPPORTED",
+      "human": "N"
+    },
+    {
+      "id": "h01",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "h02",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "h03",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "h04",
+      "judge": "NOT_SUPPORTED",
+      "human": "N"
+    },
+    {
+      "id": "h05",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "h06",
+      "judge": "NOT_SUPPORTED",
+      "human": "Y"
+    },
+    {
+      "id": "h08",
+      "judge": "SUPPORTED",
+      "human": "Y"
+    }
+  ]
+}

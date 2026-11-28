@@ -257,20 +257,20 @@ def derive_version(
                     return year
 
     stem = path.stem.lower()
-    m_ym = re.search(r"\b(19\d\d|20\d\d)-(0[1-9]|1[0-2])\b", stem)
+    m_ym = re.search(r"(?<![a-z0-9])(19\d\d|20\d\d)-(0[1-9]|1[0-2])(?![a-z0-9])", stem)
     if m_ym:
         return f"{m_ym.group(1)}-{m_ym.group(2)}"
-    m_my = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)-(19\d\d|20\d\d)\b", stem)
+    m_my = re.search(r"(?<![a-z0-9])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)-(19\d\d|20\d\d)(?![a-z0-9])", stem)
     if m_my:
         months = {
             "jan": "01", "feb": "02", "mar": "03", "apr": "04", "may": "05", "jun": "06",
             "jul": "07", "aug": "08", "sep": "09", "oct": "10", "nov": "11", "dec": "12",
         }
         return f"{m_my.group(2)}-{months[m_my.group(1)]}"
-    m_span = re.search(r"\b(19\d\d|20\d\d)-\d{2,4}\b", stem)
+    m_span = re.search(r"(?<![a-z0-9])(19\d\d|20\d\d)-\d{2,4}(?![a-z0-9])", stem)
     if m_span:
         return m_span.group(0)
-    m_yr = re.search(r"\b(19\d\d|20\d\d)\b", stem)
+    m_yr = re.search(r"(?<![a-z0-9])(19\d\d|20\d\d)(?![a-z0-9])", stem)
     if m_yr:
         return m_yr.group(1)
 

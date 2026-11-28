@@ -803,3 +803,60 @@ def test_hash_embedder_ingestion_and_doc_vectors(
     counts2, _, _ = run_ingest(input_dir, data_dir, settings)
     assert counts2["chunks_embedded"] == 0
     assert counts2["chunks_skipped"] == counts1["chunks_embedded"]
+
+
+def test_unsupported_extension_quarantined(
+    tmp_path: Path,
+    _patch_chroma: MockClient,
+) -> None:
+    """Unsupported file extensions are quarantined with reason and counted in documents_quarantined."""
+    input_dir = tmp_path / "in_unsupported"
+    input_dir.mkdir()
+    (input_dir / "weird.xyz").write_text("some unknown format bytes", encoding="utf-8")
+    data_dir = tmp_path / "data_unsupported"
+
+    counts, vr_path, _ = run_ingest(input_dir, data_dir, _test_settings())
+    assert counts["documents_seen"] == 1
+    assert counts["documents_quarantined"] == 1
+    assert counts["documents_passed"] == 0
+
+    q_reason = data_dir / "quarantine" / "weird.xyz.reason.json"
+    assert q_reason.is_file()
+    reason_data = json.loads(q_reason.read_text(encoding="utf-8"))
+    assert "unsupported file type: .xyz" in reason_data["reason"]
+
+
+def test_html_and_docx_extraction_and_ingest(
+    tmp_path: Path,
+    _patch_chroma: MockClient,
+) -> None:
+    """HTML (stripped tags) and DOCX files extract cleanly and pass ingestion."""
+    import docx  # type: ignore[import-untyped]
+
+    input_dir = tmp_path / "in_formats"
+    input_dir.mkdir()
+
+    html_file = input_dir / "sample_policy_2026.html"
+    html_file.write_text(
+        "<html><head><title>Sample HTML Policy</title>"
+        "<script>alert('ignore');</script></head>"
+        "<body><h1>Attendance Policy 2026</h1>"
+        "<p>Every student must attend at least eighty percent of scheduled lectures and laboratory sessions.</p>"
+        "</body></html>",
+        encoding="utf-8",
+    )
+
+    docx_file = input_dir / "sample_rules_2026.docx"
+    d = docx.Document()
+    d.add_heading("Sample DOCX Policy", level=1)
+    d.add_paragraph(
+        "Students must maintain a minimum cumulative grade point average of 2.00 to remain in good standing."
+    )
+    d.save(str(docx_file))
+
+    data_dir = tmp_path / "data_formats"
+    counts, _, _ = run_ingest(input_dir, data_dir, _test_settings())
+    assert counts["documents_seen"] == 2
+    assert counts["documents_passed"] == 2
+    assert counts["documents_quarantined"] == 0
+    assert counts["chunks_embedded"] >= 2

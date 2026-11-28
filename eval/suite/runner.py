@@ -10,13 +10,16 @@ import random
 import re
 import time
 import urllib.request
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
 
+from .e2e import ollama_judge, run_e2e_level, write_judge_template
 from .metrics import aggregate_component_metrics, score_question
+from .module_noise import apply_typos, run_module_level, run_noise_condition
 
 # Fixed 6-question subset for --quick (3 answerable, 1 hard, 2 unanswerable).
 QUICK_IDS: tuple[str, ...] = ("g01", "g04", "h01", "h06", "g26", "h07")
@@ -38,6 +41,12 @@ class ComponentRetriever(Protocol):
     def has_batch_b(self) -> bool: ...
 
     def collection_metadata(self) -> dict[str, Any]: ...
+
+    def embed_text(self, text: str) -> list[float]: ...
+
+    def sample_documents(self, limit: int = 50) -> list[str]: ...
+
+    def fetch_chunks_by_ids(self, chunk_ids: list[str]) -> list[str]: ...
 
 
 def _hash_embed(text: str, dim: int = 768) -> list[float]:
@@ -85,6 +94,24 @@ class ChromaComponentRetriever:
             settings=ChromaSettings(anonymized_telemetry=False),
         )
         self.collection = self.client.get_collection(collection_name)
+        sample = self.collection.get(limit=1, include=["metadatas"])
+        sample_metas = sample.get("metadatas") or []
+        self._has_status = bool(sample_metas and "status" in sample_metas[0])
+
+    def embed_text(self, text: str) -> list[float]:
+        return self._embed(text)
+
+    def sample_documents(self, limit: int = 50) -> list[str]:
+        res = self.collection.get(limit=limit, include=["documents"])
+        docs = res.get("documents") or []
+        return [str(d) for d in docs if d]
+
+    def fetch_chunks_by_ids(self, chunk_ids: list[str]) -> list[str]:
+        if not chunk_ids:
+            return []
+        res = self.collection.get(ids=chunk_ids, include=["documents"])
+        id_to_doc = dict(zip(res.get("ids") or [], res.get("documents") or []))
+        return [str(id_to_doc.get(cid, "")) for cid in chunk_ids if cid in id_to_doc]
 
     def _embed(self, text: str) -> list[float]:
         if self.embed_provider == "hash" or self.embed_model == "hash-768":
@@ -103,11 +130,12 @@ class ChromaComponentRetriever:
 
     def retrieve_metas(self, question: str, k: int = 5) -> list[dict[str, Any]]:
         vec = self._embed(question)
-        where_filter: dict[str, Any] | None = (
-            None
-            if _OLDER_PATTERN.search(question)
-            else {"$and": [{"status": "active"}, {"superseded": False}]}
-        )
+        if _OLDER_PATTERN.search(question):
+            where_filter: dict[str, Any] | None = None
+        elif self._has_status:
+            where_filter = {"$and": [{"status": "active"}, {"superseded": False}]}
+        else:
+            where_filter = {"superseded": False}
         res = self.collection.query(
             query_embeddings=[vec],  # type: ignore[arg-type]
             n_results=k,
@@ -252,6 +280,65 @@ def _format_markdown_summary(result: dict[str, Any]) -> str:
         f"| Skipped | {len(result['skipped'])} |",
         "",
     ])
+    mod = result["levels"].get("module") or {}
+    if mod.get("paraphrase_gap") is not None:
+        lines.extend([
+            "## Module Level (Embedding)",
+            "",
+            "| Metric | Value |",
+            "| --- | --- |",
+            f"| Paraphrase mean cosine | {mod.get('paraphrase_mean_cosine')} |",
+            f"| Unrelated mean cosine | {mod.get('unrelated_mean_cosine')} |",
+            f"| Paraphrase gap | {mod.get('paraphrase_gap')} |",
+            f"| Embed mean (ms/chunk) | {mod.get('embed_ms_per_chunk')} |",
+            f"| Embed p95 (ms/chunk) | {mod.get('embed_p95_ms_per_chunk')} |",
+            f"| Max determinism diff | {mod.get('max_determinism_diff')} |",
+            "",
+        ])
+    noise = result["levels"].get("noise") or {}
+    if noise:
+        lines.extend([
+            "## Noise Test (Component Level)",
+            "",
+            "| Condition | recall@3 | recall@5 | MRR | nDCG@5 |",
+            "| --- | --- | --- | --- | --- |",
+        ])
+        for cond in ("clean", "irrelevant_docs", "typos"):
+            if cond in noise:
+                c = noise[cond]
+                lines.append(
+                    f"| {cond} | {c['recall_at_3']:.4f} | {c['recall_at_5']:.4f} | {c['mrr']:.4f} | {c['ndcg_at_5']:.4f} |"
+                )
+        lines.append("")
+    e2e = result["levels"].get("e2e") or {}
+    if e2e.get("faithfulness") is not None:
+        lines.extend([
+            "## End-to-End Level (API + Judge)",
+            "",
+            "| Metric | Value |",
+            "| --- | --- |",
+            f"| Faithfulness | {e2e['faithfulness']:.4f} |",
+            f"| Lexical support | {e2e.get('lexical_support')} |",
+            f"| Abstention correctness | {e2e.get('abstention_correctness')} |",
+            f"| Citation validity | {e2e['citation_validity']:.4f} |",
+            f"| Latency p50 (ms) | {e2e['latency_p50_ms']} |",
+            f"| Latency p95 (ms) | {e2e['latency_p95_ms']} |",
+            f"| Answered / Evaluated | {e2e.get('n_answered')} / {e2e.get('n_evaluated')} |",
+            "",
+        ])
+    rep = result.get("repeat_diff")
+    if rep:
+        lines.extend([
+            "## Stochasticity (--repeat 2 Absolute Differences)",
+            "",
+            "| Metric | Run 1 | Run 2 | Abs Diff |",
+            "| --- | --- | --- | --- |",
+        ])
+        for mname, vals in rep.items():
+            lines.append(
+                f"| {mname} | {vals['run_1']} | {vals['run_2']} | {vals['abs_diff']} |"
+            )
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -264,6 +351,13 @@ def run_suite(
     seed: int = 42,
     retriever: ComponentRetriever | None = None,
     http_client: httpx.Client | None = None,
+    pairs_path: Path | None = None,
+    noise_retriever: ComponentRetriever | None = None,
+    run_noise: bool = False,
+    run_e2e: bool = False,
+    e2e_limit: int | None = None,
+    judge_template_path: Path | None = None,
+    judge_fn: Callable[[str, list[str], str], tuple[str, str]] | None = None,
 ) -> tuple[dict[str, Any], Path, Path]:
     """Execute the evaluation suite and write JSON + Markdown outputs."""
     random.seed(seed)
@@ -330,6 +424,7 @@ def run_suite(
     per_question: list[dict[str, Any]] = []
     top_k = max(5, int(config_section["top_k"]))
 
+    evaluated_questions: list[dict[str, Any]] = []
     for q in selected:
         qid = q["id"]
         if q.get("must_abstain"):
@@ -340,6 +435,7 @@ def run_suite(
             skipped.append({"id": qid, "reason": "requires_batch: B not in collection"})
             continue
 
+        evaluated_questions.append(q)
         retrieved_metas = retriever.retrieve_metas(q["question"], k=top_k)
         scores = score_question(q.get("relevant") or [], retrieved_metas)
         per_question.append(
@@ -364,8 +460,112 @@ def run_suite(
         )
 
     agg = aggregate_component_metrics(per_question)
+
+    module_metrics: dict[str, Any] = {
+        "paraphrase_gap": None,
+        "embed_ms_per_chunk": None,
+        "max_determinism_diff": None,
+    }
+    if pairs_path is not None and pairs_path.is_file() and not quick:
+        sample_chunks = retriever.sample_documents(50)
+        if not sample_chunks:
+            sample_chunks = [q["question"] for q in evaluated_questions]
+        module_metrics = run_module_level(
+            pairs_path=pairs_path,
+            sample_chunks=sample_chunks,
+            embed_fn=retriever.embed_text,
+        )
+
+    noise_metrics: dict[str, Any] | None = None
+    if run_noise and not quick:
+        clean_summary = {
+            "recall_at_3": agg["recall_at_3"],
+            "recall_at_5": agg["recall_at_5"],
+            "mrr": agg["mrr"],
+            "ndcg_at_5": agg["ndcg_at_5"],
+        }
+        noise_metrics = {"clean": clean_summary}
+        if noise_retriever is not None:
+            irr = run_noise_condition(
+                evaluated_questions,
+                lambda txt: noise_retriever.retrieve_metas(txt, k=top_k),
+            )
+            noise_metrics["irrelevant_docs"] = {
+                "recall_at_3": irr["recall_at_3"],
+                "recall_at_5": irr["recall_at_5"],
+                "mrr": irr["mrr"],
+                "ndcg_at_5": irr["ndcg_at_5"],
+                "delta_recall_at_3": round(irr["recall_at_3"] - clean_summary["recall_at_3"], 4),
+                "delta_recall_at_5": round(irr["recall_at_5"] - clean_summary["recall_at_5"], 4),
+                "delta_mrr": round(irr["mrr"] - clean_summary["mrr"], 4),
+                "delta_ndcg_at_5": round(irr["ndcg_at_5"] - clean_summary["ndcg_at_5"], 4),
+            }
+        typo_rng = random.Random(seed)
+        typos_res = run_noise_condition(
+            evaluated_questions,
+            lambda txt: retriever.retrieve_metas(txt, k=top_k),
+            transform_query=lambda txt: apply_typos(txt, rate=0.05, rng=typo_rng),
+        )
+        noise_metrics["typos"] = {
+            "recall_at_3": typos_res["recall_at_3"],
+            "recall_at_5": typos_res["recall_at_5"],
+            "mrr": typos_res["mrr"],
+            "ndcg_at_5": typos_res["ndcg_at_5"],
+            "delta_recall_at_3": round(typos_res["recall_at_3"] - clean_summary["recall_at_3"], 4),
+            "delta_recall_at_5": round(typos_res["recall_at_5"] - clean_summary["recall_at_5"], 4),
+            "delta_mrr": round(typos_res["mrr"] - clean_summary["mrr"], 4),
+            "delta_ndcg_at_5": round(typos_res["ndcg_at_5"] - clean_summary["ndcg_at_5"], 4),
+        }
+
+    e2e_metrics: dict[str, Any] = {
+        "faithfulness": None,
+        "abstention_correctness": None,
+        "citation_validity": None,
+        "latency_p50_ms": None,
+        "latency_p95_ms": None,
+    }
+    e2e_details: list[dict[str, Any]] | None = None
+    if run_e2e:
+        e2e_questions = [
+            q for q in selected if not (q.get("requires_batch") == "B" and not batch_b_present)
+        ]
+        ollama_url = os.environ.get("OLLAMA_URL", "http://172.21.64.1:11434")
+        judge_model = str(config_section.get("llm_model") or "llama3.2:3b")
+        active_judge = judge_fn or (
+            lambda q_txt, ctxs, ans: ollama_judge(
+                q_txt, ctxs, ans, ollama_url=ollama_url, model=judge_model, seed=seed
+            )
+        )
+        e2e_out = run_e2e_level(
+            questions=e2e_questions,
+            api_url=api_url,
+            fetch_chunks_fn=retriever.fetch_chunks_by_ids,
+            judge_fn=active_judge,
+            http_client=http_client,
+            max_questions=e2e_limit,
+        )
+        e2e_metrics = e2e_out["metrics"]
+        e2e_details = e2e_out["details"]
+        if judge_template_path is not None:
+            write_judge_template(e2e_details, judge_template_path)
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     elapsed = round(time.perf_counter() - started, 2)
+
+    levels_dict: dict[str, Any] = {
+        "module": module_metrics,
+        "component": {
+            "recall_at_3": agg["recall_at_3"],
+            "recall_at_5": agg["recall_at_5"],
+            "mrr": agg["mrr"],
+            "ndcg_at_5": agg["ndcg_at_5"],
+            "n_evaluated": agg["n_evaluated"],
+            "per_question": per_question,
+        },
+        "e2e": e2e_metrics,
+    }
+    if noise_metrics is not None:
+        levels_dict["noise"] = noise_metrics
 
     result: dict[str, Any] = {
         "timestamp": ts,
@@ -377,29 +577,15 @@ def run_suite(
         "elapsed_seconds": elapsed,
         "config": config_section,
         "skipped": skipped,
-        "levels": {
-            "module": {
-                "paraphrase_gap": None,
-                "embed_ms_per_chunk": None,
-                "max_determinism_diff": None,
-            },
-            "component": {
-                "recall_at_3": agg["recall_at_3"],
-                "recall_at_5": agg["recall_at_5"],
-                "mrr": agg["mrr"],
-                "ndcg_at_5": agg["ndcg_at_5"],
-                "n_evaluated": agg["n_evaluated"],
-                "per_question": per_question,
-            },
-            "e2e": {
-                "faithfulness": None,
-                "abstention_correctness": None,
-                "citation_validity": None,
-                "latency_p50_ms": None,
-                "latency_p95_ms": None,
-            },
-        },
+        "levels": levels_dict,
     }
+    if e2e_details is not None:
+        result["details"] = {"e2e": e2e_details}
+        result["verdicts_by_id"] = {
+            str(r["id"]): str(r["judge_verdict"])
+            for r in e2e_details
+            if r.get("answered_from_context") and r.get("judge_verdict")
+        }
 
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / f"suite-{ts}.json"
@@ -412,3 +598,30 @@ def run_suite(
     md_path.write_text(_format_markdown_summary(result), encoding="utf-8")
 
     return result, json_path, md_path
+
+
+def compute_repeat_diff(r1: dict[str, Any], r2: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Compute per-metric absolute differences between two suite runs."""
+    diffs: dict[str, dict[str, Any]] = {}
+    pairs = [
+        ("module.paraphrase_gap", r1["levels"]["module"].get("paraphrase_gap"), r2["levels"]["module"].get("paraphrase_gap")),
+        ("module.embed_ms_per_chunk", r1["levels"]["module"].get("embed_ms_per_chunk"), r2["levels"]["module"].get("embed_ms_per_chunk")),
+        ("module.max_determinism_diff", r1["levels"]["module"].get("max_determinism_diff"), r2["levels"]["module"].get("max_determinism_diff")),
+        ("component.recall_at_3", r1["levels"]["component"].get("recall_at_3"), r2["levels"]["component"].get("recall_at_3")),
+        ("component.recall_at_5", r1["levels"]["component"].get("recall_at_5"), r2["levels"]["component"].get("recall_at_5")),
+        ("component.mrr", r1["levels"]["component"].get("mrr"), r2["levels"]["component"].get("mrr")),
+        ("component.ndcg_at_5", r1["levels"]["component"].get("ndcg_at_5"), r2["levels"]["component"].get("ndcg_at_5")),
+        ("e2e.faithfulness", r1["levels"]["e2e"].get("faithfulness"), r2["levels"]["e2e"].get("faithfulness")),
+        ("e2e.abstention_correctness", r1["levels"]["e2e"].get("abstention_correctness"), r2["levels"]["e2e"].get("abstention_correctness")),
+        ("e2e.citation_validity", r1["levels"]["e2e"].get("citation_validity"), r2["levels"]["e2e"].get("citation_validity")),
+        ("e2e.latency_p50_ms", r1["levels"]["e2e"].get("latency_p50_ms"), r2["levels"]["e2e"].get("latency_p50_ms")),
+        ("e2e.latency_p95_ms", r1["levels"]["e2e"].get("latency_p95_ms"), r2["levels"]["e2e"].get("latency_p95_ms")),
+    ]
+    for name, v1, v2 in pairs:
+        if v1 is not None and v2 is not None:
+            diffs[name] = {
+                "run_1": v1,
+                "run_2": v2,
+                "abs_diff": round(abs(float(v2) - float(v1)), 6),
+            }
+    return diffs
