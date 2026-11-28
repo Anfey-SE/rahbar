@@ -1,0 +1,2089 @@
+{
+  "timestamp": "20261128T133822Z",
+  "collection": "cand_100_0",
+  "embed_model": "nomic-embed-text",
+  "seed": 42,
+  "quick": false,
+  "n_questions": 41,
+  "elapsed_seconds": 720.14,
+  "config": {
+    "embed_model": "nomic-embed-text",
+    "collection": "cand_100_0",
+    "relevance_floor": 0.6,
+    "top_k": 5,
+    "temperature": 0.2,
+    "llm_model": "llama3.2:3b",
+    "chunk_size": 100,
+    "chunk_overlap": 0
+  },
+  "skipped": [
+    {
+      "id": "g13",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g14",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g26",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g27",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g28",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g29",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g30",
+      "reason": "must_abstain"
+    },
+    {
+      "id": "g31",
+      "reason": "requires_batch: B not in collection"
+    },
+    {
+      "id": "g32",
+      "reason": "requires_batch: B not in collection"
+    },
+    {
+      "id": "g33",
+      "reason": "requires_batch: B not in collection"
+    },
+    {
+      "id": "h07",
+      "reason": "must_abstain"
+    }
+  ],
+  "levels": {
+    "module": {
+      "paraphrase_gap": null,
+      "embed_ms_per_chunk": null,
+      "max_determinism_diff": null
+    },
+    "component": {
+      "recall_at_3": 0.7833,
+      "recall_at_5": 0.8833,
+      "mrr": 0.655,
+      "ndcg_at_5": 0.7082,
+      "n_evaluated": 30,
+      "per_question": [
+        {
+          "id": "g01",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.4-5.6 5. Academic Assessment"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.4-5.7 Academic Warning/Probation"
+            },
+            {
+              "rank": 3,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "11. Academic Warning/Probation"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "Warning"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 20,
+              "section": "Registration of Students under Academic Warning"
+            }
+          ]
+        },
+        {
+          "id": "g02",
+          "type": "answerable",
+          "first_hit_rank": null,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 15,
+              "section": "New Admissions"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 13,
+              "section": "GPA Calculation"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 32,
+              "section": "Top three position holders in bachelor\u2019s degree programs"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 33,
+              "section": "Top three position holders in bachelor\u2019s degree programs"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 4,
+              "section": "June 2026"
+            }
+          ]
+        },
+        {
+          "id": "g03",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 12,
+              "section": "2.3 Grade Points"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 13,
+              "section": "2.3 Grade Points"
+            },
+            {
+              "rank": 3,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "6. Letter Grades and Grade Points"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 4,
+              "section": "2. Grading and GPA Calculations 5"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 5,
+              "section": "2. Grading and GPA Calculations 5"
+            }
+          ]
+        },
+        {
+          "id": "g04",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 12,
+              "section": "2.4-2.7 GPA Calculation"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 13,
+              "section": "2.4-2.6 GPA Calculation"
+            },
+            {
+              "rank": 3,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "7. Grade Point Average"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 11,
+              "section": "2.1 Grade Point Average"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 13,
+              "section": "2.7-2.9 GPA Calculation"
+            }
+          ]
+        },
+        {
+          "id": "g05",
+          "type": "answerable",
+          "first_hit_rank": 2,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.63093,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "11. Academic Warning/Probation"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 10,
+              "section": "1.23-1.25 Bachelor\u2019s Degree Requirements"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 11,
+              "section": "1.23-1.25 Bachelor\u2019s Degree Requirements"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.4-5.6 5. Academic Assessment"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 30,
+              "section": "3.60-7.2 7. Awards and the Honor System"
+            }
+          ]
+        },
+        {
+          "id": "g06",
+          "type": "answerable",
+          "first_hit_rank": 4,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.25,
+          "ndcg_at_5": 0.430677,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 48,
+              "section": "6. Generative AI and Assessments"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 42,
+              "section": "3. Guidelines for Use"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 43,
+              "section": "3. Guidelines for Use"
+            },
+            {
+              "rank": 4,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 50,
+              "section": "Guidelines for Use"
+            },
+            {
+              "rank": 5,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 51,
+              "section": "Guidelines for Use"
+            }
+          ]
+        },
+        {
+          "id": "g07",
+          "type": "answerable",
+          "first_hit_rank": null,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "annual-report-2023-24.pdf",
+              "page": 79,
+              "section": "Alumni Homecoming Event"
+            },
+            {
+              "rank": 2,
+              "source": "annual-report-2023-24.pdf",
+              "page": 60,
+              "section": "Accomplishments"
+            },
+            {
+              "rank": 3,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 1,
+              "section": "Faculty Entrepreneurship And Technical Start Ups Policy"
+            },
+            {
+              "rank": 4,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 1,
+              "section": "Scope"
+            },
+            {
+              "rank": 5,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 2,
+              "section": "Scope"
+            }
+          ]
+        },
+        {
+          "id": "g08",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 1,
+              "section": "Scope"
+            },
+            {
+              "rank": 2,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 1,
+              "section": "Purpose"
+            },
+            {
+              "rank": 3,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 1,
+              "section": "Scope"
+            },
+            {
+              "rank": 4,
+              "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+              "page": 2,
+              "section": "Scope"
+            },
+            {
+              "rank": 5,
+              "source": "annual-report-2023-24.pdf",
+              "page": 59,
+              "section": "Services"
+            }
+          ]
+        },
+        {
+          "id": "g09",
+          "type": "answerable",
+          "first_hit_rank": 5,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.2,
+          "ndcg_at_5": 0.386853,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "1. Attendance Requirement"
+            },
+            {
+              "rank": 2,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "17. Repeating a Course"
+            },
+            {
+              "rank": 3,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 18,
+              "section": "Internal Scholarships"
+            },
+            {
+              "rank": 4,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 19,
+              "section": "Internal Scholarships"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.11 Repeating a Course"
+            }
+          ]
+        },
+        {
+          "id": "g10",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.22-4.25 Withdrawal from a Course"
+            },
+            {
+              "rank": 2,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "16. Withdrawal from a Course"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 22,
+              "section": "4.22-4.24 Withdrawal from a Course"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 22,
+              "section": "4.19-4.21 Adding or Dropping a Course"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.19-4.21 Adding or Dropping a Course"
+            }
+          ]
+        },
+        {
+          "id": "g11",
+          "type": "answerable",
+          "first_hit_rank": null,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 8,
+              "section": "1.17-1.19 Scheduling of Classes"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 9,
+              "section": "1.17-1.19 Scheduling of Classes"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 9,
+              "section": "1.20 Scheduling of Classes"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.1-6.7 6. Rules for Summer Semester"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 33,
+              "section": "Top three position holders in bachelor\u2019s degree programs"
+            }
+          ]
+        },
+        {
+          "id": "g12",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 10,
+              "section": "1.23-1.25 Bachelor\u2019s Degree Requirements"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 11,
+              "section": "1.23-1.25 Bachelor\u2019s Degree Requirements"
+            },
+            {
+              "rank": 3,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 5,
+              "section": "Complete Degree Requirements"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 5,
+              "section": "33. Disciplinary Action"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 32,
+              "section": "Top three position holders in bachelor\u2019s degree programs"
+            }
+          ]
+        },
+        {
+          "id": "g15",
+          "type": "hard",
+          "first_hit_rank": 2,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.63093,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "1. Attendance Requirement"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 10,
+              "section": "1.21-1.22 Attendance Requirements"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 11,
+              "section": "1.21-1.22 Attendance Requirements"
+            },
+            {
+              "rank": 4,
+              "source": "undergraduate-academic-rules-aug-2023.pdf",
+              "page": 7,
+              "section": "1.21-1.22 Attendance Requirements"
+            },
+            {
+              "rank": 5,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "1. Attendance Requirement"
+            }
+          ]
+        },
+        {
+          "id": "g16",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 22,
+              "section": "4.18 Freezing of Semester"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.18 Freezing of Semester"
+            },
+            {
+              "rank": 3,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "21. Semester Freeze"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 4,
+              "section": "25. Closure of Admission"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 17,
+              "section": "3.27-3.31 Closure of Admission"
+            }
+          ]
+        },
+        {
+          "id": "g17",
+          "type": "answerable",
+          "first_hit_rank": 3,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.333333,
+          "ndcg_at_5": 0.5,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 28,
+              "section": "Students are allowed to Add/Drop a course during the"
+            },
+            {
+              "rank": 2,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "Students are allowed to Add/Drop a course during the"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 22,
+              "section": "4.19-4.21 Adding or Dropping a Course"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.19-4.21 Adding or Dropping a Course"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 8,
+              "section": "1.17-1.19 Scheduling of Classes"
+            }
+          ]
+        },
+        {
+          "id": "g18",
+          "type": "answerable",
+          "first_hit_rank": 3,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.333333,
+          "ndcg_at_5": 0.5,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 28,
+              "section": "Students are allowed to Add/Drop a course during the"
+            },
+            {
+              "rank": 2,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "Students are allowed to Add/Drop a course during the"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 22,
+              "section": "4.19-4.21 Adding or Dropping a Course"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.19-4.21 Adding or Dropping a Course"
+            },
+            {
+              "rank": 5,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 19,
+              "section": "Internal Scholarships"
+            }
+          ]
+        },
+        {
+          "id": "g19",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 27,
+              "section": "5.19-5.22 Rechecking of Final Exams"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 27,
+              "section": "5.23-5.25 Rechecking of Final Exams"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 26,
+              "section": "5.19-5.20 Rechecking of Final Exams"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 38,
+              "section": "2. A student travelling during"
+            },
+            {
+              "rank": 5,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 46,
+              "section": "Policy on Retake Examination"
+            }
+          ]
+        },
+        {
+          "id": "g20",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "3.99-7.8 Dean's List of Honors"
+            },
+            {
+              "rank": 2,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "3.99 Warning"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "7.3-7.5 Rector\u2019s List of Honors"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "9. Rector's List of Honours"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "7.3 7. Awards and the Honor System"
+            }
+          ]
+        },
+        {
+          "id": "g21",
+          "type": "answerable",
+          "first_hit_rank": 2,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.63093,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "3.60-3.90 12. Semester Registration"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 30,
+              "section": "3.60-7.2 7. Awards and the Honor System"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "3.60-7.2 7. Awards and the Honor System"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "11. Academic Warning/Probation"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.4-5.6 5. Academic Assessment"
+            }
+          ]
+        },
+        {
+          "id": "g22",
+          "type": "hard",
+          "first_hit_rank": 3,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.333333,
+          "ndcg_at_5": 0.5,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 28,
+              "section": "Students are allowed to apply online for the retake of any"
+            },
+            {
+              "rank": 2,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "Students are allowed to apply online for the retake of any"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.12-5.13 Late conduct of Examination/ Missed Examination"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 39,
+              "section": "2. A student travelling during"
+            },
+            {
+              "rank": 5,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "18. Missed Examinations"
+            }
+          ]
+        },
+        {
+          "id": "g23",
+          "type": "hard",
+          "first_hit_rank": 2,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.386853,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "219 Prospectus 2026"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.6-6.11 D. Eligible for registering a course/lab in Fall by passing"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.1-6.7 6. Rules for Summer Semester"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "1. Attendance Requirement"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 8,
+              "section": "1.17-1.19 Scheduling of Classes"
+            }
+          ]
+        },
+        {
+          "id": "g24",
+          "type": "hard",
+          "first_hit_rank": 2,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.63093,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "19. Rules for Summer Semester"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 28,
+              "section": "6.1 6. Rules for Summer Semester"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 8,
+              "section": "1.17-1.19 Scheduling of Classes"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 9,
+              "section": "1.17-1.19 Scheduling of Classes"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.1-6.7 6. Rules for Summer Semester"
+            }
+          ]
+        },
+        {
+          "id": "g25",
+          "type": "hard",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.6-6.11 D. Eligible for registering a course/lab in Fall by passing"
+            },
+            {
+              "rank": 2,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "219 Prospectus 2026"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.1-6.7 6. Rules for Summer Semester"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 8,
+              "section": "1.17-1.19 Scheduling of Classes"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 9,
+              "section": "1.17-1.19 Scheduling of Classes"
+            }
+          ]
+        },
+        {
+          "id": "h01",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 30,
+              "section": "3.60-7.2 7. Awards and the Honor System"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "3.60-7.2 7. Awards and the Honor System"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 25,
+              "section": "5.4-5.6 5. Academic Assessment"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "11. Academic Warning/Probation"
+            },
+            {
+              "rank": 5,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 1,
+              "section": "7. Grade Point Average"
+            }
+          ]
+        },
+        {
+          "id": "h02",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "7.3-7.5 Rector\u2019s List of Honors"
+            },
+            {
+              "rank": 2,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "9. Rector's List of Honours"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 6,
+              "section": "7. Graduation Awards 24"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 7,
+              "section": "7. Graduation Awards 24"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 31,
+              "section": "3.99-7.8 Dean's List of Honors"
+            }
+          ]
+        },
+        {
+          "id": "h03",
+          "type": "answerable",
+          "first_hit_rank": 2,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.63093,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 33,
+              "section": "8.1-8.2 8. Academic Honesty"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 35,
+              "section": "8.14-8.15 Penalties for Academic Dishonesty"
+            },
+            {
+              "rank": 3,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 12,
+              "section": "Dress Code:"
+            },
+            {
+              "rank": 4,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 13,
+              "section": "Dress Code:"
+            },
+            {
+              "rank": 5,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 26,
+              "section": "You are not to take the question paper (if required) and"
+            }
+          ]
+        },
+        {
+          "id": "h04",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.26 Withdrawal from a Course"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.22-4.25 Withdrawal from a Course"
+            },
+            {
+              "rank": 3,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 22,
+              "section": "4.22-4.24 Withdrawal from a Course"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 2,
+              "section": "16. Withdrawal from a Course"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 4,
+              "section": "Adding or Dropping a Course 16"
+            }
+          ]
+        },
+        {
+          "id": "h05",
+          "type": "hard",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "undergraduate-academic-rules-aug-2023.pdf",
+              "page": 20,
+              "section": "6.1-6.13 6. Rules for Summer Semester"
+            },
+            {
+              "rank": 2,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.1-6.7 6. Rules for Summer Semester"
+            },
+            {
+              "rank": 3,
+              "source": "undergraduate-academic-rules-aug-2023.pdf",
+              "page": 20,
+              "section": "6. Rules for Summer Semester"
+            },
+            {
+              "rank": 4,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 8,
+              "section": "1.17-1.19 Scheduling of Classes"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 9,
+              "section": "1.17-1.19 Scheduling of Classes"
+            }
+          ]
+        },
+        {
+          "id": "h06",
+          "type": "hard",
+          "first_hit_rank": 5,
+          "recall_at_3": 0.0,
+          "recall_at_5": 1.0,
+          "mrr": 0.2,
+          "ndcg_at_5": 0.386853,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 23,
+              "section": "4.22-4.25 Withdrawal from a Course"
+            },
+            {
+              "rank": 2,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 28,
+              "section": "Students are allowed to Add/Drop a course during the"
+            },
+            {
+              "rank": 3,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "Students are allowed to Add/Drop a course during the"
+            },
+            {
+              "rank": 4,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 3,
+              "section": "18. Missed Examinations"
+            },
+            {
+              "rank": 5,
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "page": 29,
+              "section": "6.6-6.11 D. Eligible for registering a course/lab in Fall by passing"
+            }
+          ]
+        },
+        {
+          "id": "h08",
+          "type": "answerable",
+          "first_hit_rank": 1,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "retrieved": [
+            {
+              "rank": 1,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 12,
+              "section": "Dress Code:"
+            },
+            {
+              "rank": 2,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 13,
+              "section": "Dress Code:"
+            },
+            {
+              "rank": 3,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 4,
+              "section": "FOREWORD"
+            },
+            {
+              "rank": 4,
+              "source": "student-handbook-jun-2026.pdf",
+              "page": 5,
+              "section": "FOREWORD"
+            },
+            {
+              "rank": 5,
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "page": 5,
+              "section": "33. Disciplinary Action"
+            }
+          ]
+        }
+      ]
+    },
+    "e2e": {
+      "faithfulness": 0.0,
+      "abstention_correctness": null,
+      "citation_validity": 1.0,
+      "latency_p50_ms": 42737.94,
+      "latency_p95_ms": 69330.6,
+      "n_evaluated": 12,
+      "n_answered": 8,
+      "n_unanswerable": 0
+    }
+  },
+  "details": {
+    "e2e": [
+      {
+        "id": "g01",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What CGPA does an undergraduate need to stay off academic warning?",
+        "request_id": "d510d7d5b7c842a1b4db03a7a6ea72c2",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "2.00",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.4-5.6",
+            "page": 25
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0104",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.4-5.6 5. Academic Assessment",
+            "page": 25,
+            "score": 0.8919
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0107",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.4-5.7 Academic Warning/Probation",
+            "page": 25,
+            "score": 0.8787
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0021",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "11. Academic Warning/Probation",
+            "page": 2,
+            "score": 0.8235
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0022",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "Warning",
+            "page": 2,
+            "score": 0.7907
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0084",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Registration of Students under Academic Warning",
+            "page": 20,
+            "score": 0.7491
+          }
+        ],
+        "contexts": [
+          "5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs. 5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one. 5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed. Undergraduate Academic Rules and Regulations 2026 19",
+          "5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs. 5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one. 5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed. 5.7 If the CGPA equals or exceeds 2.00 after the 1 st or 2 nd academic warning, the warning count is reset to zero.",
+          "a) At the end of every semester (including summer semester), warning is issued if the CGPA of a student is less than the minimum required for graduation. Minimum CGPA required to avoid academic warning: BS/BBA programs 2.00 MS/MBA programs 2.50 PhD programs 3.00",
+          "b) A student on academic warning needs the approval of the Head of Department to register in desired courses. c) If, after a semester, the CGPA of a student is less than the required minimum, the Warning Count increases by one. d) If the Warning Count becomes three, admission of the student in the University is closed. e) If after receiving warning, CGPA improves and equals or exceeds the required minimum, the Warning Count is reset to zero. a) Must register for all such courses, in which the grade was F or U.",
+          "Undergraduate Academic Rules and Regulations 2026 14 academic performance of the student. e) Students on 2 nd academic warning must NOT register for a new course, unless recommended by the HoD and approved by Controller of Examinations."
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 69330.6
+      },
+      {
+        "id": "g02",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What does clause 1.21 of the academic rules require?",
+        "request_id": "f63e572d32264ba48f0bbaf60534b911",
+        "answered_from_context": false,
+        "abstained": true,
+        "answer": "Not available",
+        "citations": [],
+        "citations_valid": 0,
+        "citations_total": 0,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0069",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "New Admissions",
+            "page": 15,
+            "score": 0.7446
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0062",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "GPA Calculation",
+            "page": 13,
+            "score": 0.7364
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0136",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Top three position holders in bachelor\u2019s degree programs",
+            "page": 32,
+            "score": 0.7258
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0138",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Top three position holders in bachelor\u2019s degree programs",
+            "page": 33,
+            "score": 0.7238
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0003",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "June 2026",
+            "page": 4,
+            "score": 0.7235
+          }
+        ],
+        "contexts": [],
+        "judge_verdict": null,
+        "judge_raw": null,
+        "latency_ms": 26420.6
+      },
+      {
+        "id": "g03",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What grade points does each letter grade carry?",
+        "request_id": "2b26e170975e4adf9d322cee7f78ff94",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "A+ 4.00, C+ 2.33, A 4.00, C 2.00, A- 3.67, C- 1.67, B+ 3.33, D+ 1.33, B 3.00, D 1.00, B- 2.67, F 0.00",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.3 Grade Points",
+            "page": 12
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.3 Grade Points",
+            "page": 13
+          },
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "6. Letter Grades and Grade Points",
+            "page": 1
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2. Grading and GPA Calculations 5",
+            "page": 4
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2. Grading and GPA Calculations 5",
+            "page": 5
+          }
+        ],
+        "citations_valid": 5,
+        "citations_total": 5,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0060",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.3 Grade Points",
+            "page": 12,
+            "score": 0.8339
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0063",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.3 Grade Points",
+            "page": 13,
+            "score": 0.8339
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0008",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "6. Letter Grades and Grade Points",
+            "page": 1,
+            "score": 0.8132
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0009",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2. Grading and GPA Calculations 5",
+            "page": 4,
+            "score": 0.8082
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0020",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2. Grading and GPA Calculations 5",
+            "page": 5,
+            "score": 0.8082
+          }
+        ],
+        "contexts": [
+          "2.3 The points for each letter grade are given as follows: Grade Points Grade Points A+ 4.00 C+ 2.33 A 4.00 C 2.00 A- 3.67 C- 1.67 B+ 3.33 D+ 1.33 B 3.00 D 1.00 B- 2.67 F 0.00",
+          "2.3 The points for each letter grade are given as follows: Grade Points Grade Points A+ 4.00 C+ 2.33 A 4.00 C 2.00 A- 3.67 C- 1.67 B+ 3.33 D+ 1.33 B 3.00 D 1.00 B- 2.67 F 0.00",
+          "Each letter grade has corresponding numeric points. The points are used for calculating the Grade Point Average (GPA). Letter grades for BS & BBA programs: Gr ade Po ints Grade Points A+ 4.00 C+ 2.33 A 4.00 C 2.00 A- 3.67 C- 1.67 B+ 3.33 D+ 1.33 B 3.00 D 1.00 B- 2.67 F 0.00 I and W grades are not used in computing GPA. The I grade is replaced by the earned grade on completion of course requirements. It converts to F grade during the next semester if course requirements are not completed.",
+          "Grade Point Average 5 Interpretation of Letter Grades 5 Grade Points 6 GPA Calculation 6",
+          "Grade Point Average 5 Interpretation of Letter Grades 5 Grade Points 6 GPA Calculation 6"
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 58526.18
+      },
+      {
+        "id": "g04",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "How is the CGPA calculated?",
+        "request_id": "efa15ec98d91421e86d36fab5ccad5df",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "The weighted average of grade points of all the courses taken by a student for all semesters cumulatively.",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.4-2.6",
+            "page": 13
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0061",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.4-2.7 GPA Calculation",
+            "page": 12,
+            "score": 0.7539
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0064",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.4-2.6 GPA Calculation",
+            "page": 13,
+            "score": 0.7438
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0011",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "7. Grade Point Average",
+            "page": 1,
+            "score": 0.7374
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0057",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.1 Grade Point Average",
+            "page": 11,
+            "score": 0.728
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0065",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.7-2.9 GPA Calculation",
+            "page": 13,
+            "score": 0.7128
+          }
+        ],
+        "contexts": [
+          "2.4 SGPA is calculated as follows: SGPA = (P1*C1 + P2*C2 + P3*C3 + P4*C4)/C 2.5 Where P1, P2, P3 and P4 are the grade points earned in courses, while C1, C2, C3, C4 are the credit hours of respective course studied in the semester and C is the number of total credits attempted in the semester, that is, C= C1+C2+C3+C4. 2.6 CGPA is calculated as the weighted average for all semesters cumulatively using grade points of all the courses taken by a student. 2.7 In CGPA calculation for the courses that have been repeated,",
+          "2.4 SGPA is calculated as follows: SGPA = (P1*C1 + P2*C2 + P3*C3 + P4*C4)/C 2.5 Where P1, P2, P3 and P4 are the grade points earned in courses, while C1, C2, C3, C4 are the credit hours of respective course studied in the semester and C is the number of total credits attempted in the semester, that is, C= C1+C2+C3+C4. 2.6 CGPA is calculated as the weighted average for all semesters cumulatively using grade points of all the courses taken by a student.",
+          "The Grade Point Average (GPA) provides a continuous scale (0.00 to 4.00) for grades earned. Two types of averages are computed using the grades obtained by the student, the Semester Grade Point Average (SGPA) and the Cumulative Grade Point Average (CGPA). SGPA is the weighted average of grade points earned in a semester. The weights are taken as the ratio of course credit hours to the total credit hours taken by the student in the semester. CGPA # Academic Rules and Regulations",
+          "2.1 The Grade Point Average (GPA) provides a continuous scale for grades earned. Two types of averages are computed for the grades obtained by a student, the Semester Grade Point Average (SGPA) and the Cumulative Grade Point Average (CGPA). The SGPA indicates the GPA of courses completed in a semester, whereas the CGPA provides the cumulative GPA of all courses completed so far by a student.",
+          "2.7 In CGPA calculation for the courses that have been repeated, only the most recent grade points are used, even if they are less than the earlier attempts. 2.8 \u201cW\u201d will be awarded for withdrawn courses. It will appear on the transcript. However, it will not affect the CGPA. 2.9 \u201cI\u201d is a temporary grade given for incomplete work. If it is not changed to an earned grade, it shall automatically convert to F grade after a fixed time set by the competent authority."
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 57053.27
+      },
+      {
+        "id": "g05",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What is the minimum CGPA required to graduate with a Bachelor's degree?",
+        "request_id": "be5683b31c4646319430dc212f2c92a8",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "2.00",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.25",
+            "page": 10
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "2a8db0c840159bb3:0021",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "11. Academic Warning/Probation",
+            "page": 2,
+            "score": 0.828
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0053",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.23-1.25 Bachelor\u2019s Degree Requirements",
+            "page": 10,
+            "score": 0.7676
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0055",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.23-1.25 Bachelor\u2019s Degree Requirements",
+            "page": 11,
+            "score": 0.7662
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0104",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.4-5.6 5. Academic Assessment",
+            "page": 25,
+            "score": 0.7517
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0129",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "3.60-7.2 7. Awards and the Honor System",
+            "page": 30,
+            "score": 0.7511
+          }
+        ],
+        "contexts": [
+          "a) At the end of every semester (including summer semester), warning is issued if the CGPA of a student is less than the minimum required for graduation. Minimum CGPA required to avoid academic warning: BS/BBA programs 2.00 MS/MBA programs 2.50 PhD programs 3.00",
+          "1.23 The minimum duration of a Bachelor\u2019s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies. 1.24 When a student is readmitted with credit exemptions from a previous admission, the maximum duration allowed to complete the degree will be counted from the date of first admission. 1.25 Minimum Cumulative Grade Point Average (CGPA) of 2.00 is required for graduation. Undergraduate Academic Rules and Regulations 2026 5",
+          "1.23 The minimum duration of a Bachelor\u2019s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies. 1.24 When a student is readmitted with credit exemptions from a previous admission, the maximum duration allowed to complete the degree will be counted from the date of first admission. 1.25 Minimum Cumulative Grade Point Average (CGPA) of",
+          "5.4 Minimum CGPA required to avoid academic warning is 2.00 for all undergraduate programs. 5.5 If at the end of a semester (including summer semester) CGPA drops below 2.00, warning is issued, and warning count is incremented by one. 5.6 If CGPA remains below 2.00 for 3 consecutive semesters, warning count becomes three and the admission of student at the University is automatically closed. Undergraduate Academic Rules and Regulations 2026 19",
+          "To qualify for the medal, minimum CGPA required is 3.00 for undergraduate programs: a) Agha Hasan Abedi Gold Medal awarded for First position b) Mahboob ul Haq Silver Medal awarded for Second position c) Akhlaque Hussain Bronze Medal awarded for Third position 7.2 Students earning high CGPA as below would have the following distinguishing remarks on their degrees: a) CGPA of 3.90 or more Suma cum laude b) CGPA from 3.75 to 3.89 Magna cum laude c) CGPA from 3.60 to 3.74 Cum laude"
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 53166.53
+      },
+      {
+        "id": "g06",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What does the Generative AI policy allow and forbid students to do?",
+        "request_id": "712d31ad84ae4c6b8bd7b530d56bc90a",
+        "answered_from_context": false,
+        "abstained": true,
+        "answer": "The Generative AI policy allows students to use Generative AI tools for Undergraduate Academic Rules and Regulations 2026, but forbids students from using Generative AI for their assessment.",
+        "citations": [],
+        "citations_valid": 0,
+        "citations_total": 0,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0198",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6. Generative AI and Assessments",
+            "page": 48,
+            "score": 0.8469
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0169",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "3. Guidelines for Use",
+            "page": 42,
+            "score": 0.8278
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0172",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "3. Guidelines for Use",
+            "page": 43,
+            "score": 0.8278
+          },
+          {
+            "chunk_id": "87dc93c297f9eadb:0282",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Guidelines for Use",
+            "page": 50,
+            "score": 0.8278
+          },
+          {
+            "chunk_id": "87dc93c297f9eadb:0288",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Guidelines for Use",
+            "page": 51,
+            "score": 0.8278
+          }
+        ],
+        "contexts": [],
+        "judge_verdict": null,
+        "judge_raw": null,
+        "latency_ms": 65423.47
+      },
+      {
+        "id": "g07",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "How many faculty members does the university have in total in 2023-24?",
+        "request_id": "d9e3a50e485642a2a689f0b819cada05",
+        "answered_from_context": false,
+        "abstained": true,
+        "answer": "None",
+        "citations": [],
+        "citations_valid": 0,
+        "citations_total": 0,
+        "retrieved": [
+          {
+            "chunk_id": "963e4306479d8ecc:0396",
+            "source": "annual-report-2023-24.pdf",
+            "section": "Alumni Homecoming Event",
+            "page": 79,
+            "score": 0.6583
+          },
+          {
+            "chunk_id": "963e4306479d8ecc:0313",
+            "source": "annual-report-2023-24.pdf",
+            "section": "Accomplishments",
+            "page": 60,
+            "score": 0.6548
+          },
+          {
+            "chunk_id": "ce5bf0604a671102:0001",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Faculty Entrepreneurship And Technical Start Ups Policy",
+            "page": 1,
+            "score": 0.6462
+          },
+          {
+            "chunk_id": "ce5bf0604a671102:0005",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Scope",
+            "page": 1,
+            "score": 0.644
+          },
+          {
+            "chunk_id": "ce5bf0604a671102:0008",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Scope",
+            "page": 2,
+            "score": 0.6397
+          }
+        ],
+        "contexts": [],
+        "judge_verdict": null,
+        "judge_raw": null,
+        "latency_ms": 25537.1
+      },
+      {
+        "id": "g08",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What does the Faculty Entrepreneurship and Technical Start-ups Policy allow faculty to do?",
+        "request_id": "2e5e68a37c8d4ff1bbe9bc038a28b2e1",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "founding or management of a technical start-up, holding significant share/equity of the company, as member of the governing board of the start-up",
+        "citations": [
+          {
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Scope",
+            "page": 1
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "ce5bf0604a671102:0004",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Scope",
+            "page": 1,
+            "score": 0.8773
+          },
+          {
+            "chunk_id": "ce5bf0604a671102:0002",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Purpose",
+            "page": 1,
+            "score": 0.8081
+          },
+          {
+            "chunk_id": "ce5bf0604a671102:0005",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Scope",
+            "page": 1,
+            "score": 0.7771
+          },
+          {
+            "chunk_id": "ce5bf0604a671102:0009",
+            "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+            "section": "Scope",
+            "page": 2,
+            "score": 0.7617
+          },
+          {
+            "chunk_id": "963e4306479d8ecc:0307",
+            "source": "annual-report-2023-24.pdf",
+            "section": "Services",
+            "page": 59,
+            "score": 0.7371
+          }
+        ],
+        "contexts": [
+          "The policy covers the grant of permission to full-time NUCES faculty members to participate in \u201cFaculty Entrepreneurship\u201d, as defined in (1.2) to encourage faculty members initiating /actively participating in setting up commercialization opportunities. The policy defines the objectives, eligibility criteria for the applicants seeking to creating new start-ups, the evaluation criteria for approval of applications, the procedure for submission of applications, their evaluation, and requirements of periodic reporting to the university on the progress of the start-up. Objectives To encourage faculty members to commercialize their research.",
+          "lel. ese Late. 12.3. 1.2.4. Ban 4.2. 4.3. 4.4, Following are the guideline for \u201cFaculty Entrepreneurship/Technical Start-up\u201d, for the full- time faculty members of National University of Computer and Emerging Sciences (NUCES), Pakistan. The guidelines are limited to technical and innovative start-ups that aim to commercialize research conducted at NUCES Campuses. The Faculty Entrepreneurship, for the purpose of this policy, is defined as the involvement of NUCES faculty in: founding or management of a technical start-up, holding significant share/equity of the company, as member of the governing board of the start-up,",
+          "To encourage involvement of faculty members in industrial collaborative activities to better incorporate the state of art in their university courses. To support the university in meeting commercialization requirements set by HEC. To attract and retain high quality faculty members by providing an opportunity for commercialization of research. Eligibility criteria for a technical start-up Faculty member must be a \u201cfull-time\u201d faculty member at any of the campuses of the university. Faculty member must have been a full-time faculty member for more than 1 year.",
+          "The start-up should be related to emerging technologies and should be aiming to commercialise the research of faculty members or research projects.",
+          "\u2022 Educate faculty about university research policy and process grant requests \u2022 Develop, maintain, and communicate pre and post-award administrative procedures for externally sponsored projects \u2022 Support faculty regarding contracts, progress reports, and other sponsor grants actions \u2022 Connect faculty and students with prospective industrial partners \u2022 Assist students, faculty and alumnus in pursuit of technological or social innovations \u2022 Mentor the promising start-ups during the initial period when they are most susceptible \u2022 Assist in patent filing and licensing \u2022 Keep web and social media presence to share the latest research, scholarship, and entrepreneurial opportunities"
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 38540.67
+      },
+      {
+        "id": "g09",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What happens to a student who fails a course?",
+        "request_id": "b8cd6079e2bc4a2e8e6b977503b183d9",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "The student will be assigned F/A grade in the course.",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "1. Attendance Requirement",
+            "page": 1
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "2a8db0c840159bb3:0003",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "1. Attendance Requirement",
+            "page": 1,
+            "score": 0.7832
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0029",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "17. Repeating a Course",
+            "page": 3,
+            "score": 0.7804
+          },
+          {
+            "chunk_id": "87dc93c297f9eadb:0089",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 18,
+            "score": 0.778
+          },
+          {
+            "chunk_id": "87dc93c297f9eadb:0095",
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Internal Scholarships",
+            "page": 19,
+            "score": 0.778
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0109",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.11 Repeating a Course",
+            "page": 25,
+            "score": 0.7427
+          }
+        ],
+        "contexts": [
+          "Failure to meet attendance requirements in a course will render the student ineligible to appear in the final examination of the concerned course. Consequently, the student will be assigned F/A grade in the course.",
+          "A student must repeat all failed courses. Students under warning should also repeat such passed courses in which their GPA was less than the minimum CGPA required for their degree. A student can also repeat a course if S(he) desire to improve his/her grade. Only the most recent grade is used in calculating the CGPA. A repeat count appears on the transcript for all repeated courses.",
+          "Student must not have failed, repeated or withdrawn from a course in that semester If there are more than one student in the same position, the next position will automatically be vanished or moved down depending on the number of students in one position.",
+          "Student must not have failed, repeated or withdrawn from a course in that semester If there are more than one student in the same position, the next position will automatically be vanished or moved down depending on the number of students in one position.",
+          "5.11 If a student repeats a failed course, the new grade will be used for CGPA calculation, but if a student takes a new course in lieu of the course in which s/he failed, both the grades will be used for CGPA calculation."
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 42737.94
+      },
+      {
+        "id": "g10",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What is the deadline to withdraw from a course in a regular semester?",
+        "request_id": "d899dddbfc1a4d8e84e1b0133ab59645",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "The last day of the makeup week of every semester.",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "4.25",
+            "page": 23
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0099",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "4.22-4.25 Withdrawal from a Course",
+            "page": 23,
+            "score": 0.8699
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0020",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "16. Withdrawal from a Course",
+            "page": 2,
+            "score": 0.8211
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0096",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "4.22-4.24 Withdrawal from a Course",
+            "page": 22,
+            "score": 0.8119
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0095",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "4.19-4.21 Adding or Dropping a Course",
+            "page": 22,
+            "score": 0.767
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0098",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "4.19-4.21 Adding or Dropping a Course",
+            "page": 23,
+            "score": 0.767
+          }
+        ],
+        "contexts": [
+          "4.22 Fee is not refunded for a withdrawn course. 4.23 Application for withdrawal from a course must be countersigned by the parent or the guardian of the student. Request for withdrawal must be approved by the HoD. 4.24 Students are not allowed to withdraw from any course in the first semester unless necessitated by unavoidable circumstances. Such a re quest must be approved by the Director of the campus. 4.25 The deadline to withdraw from a course is the last day of the makeup week of every semester.",
+          "a) Students are not allowed to withdraw from any course in the first semester. b) Application for withdrawal from course(s) must be countersigned by the parent or the guardian of the student. c) Request for withdrawal must be submitted to the Head of Department (HOD) before the last day of classes. d) Request to withdraw from a course requires approval of the HOD. e) For courses having an associated lab, withdrawal is always from both theory and lab portions of the course. f) Fee is not refunded for withdrawn course.",
+          "4.22 Fee is not refunded for a withdrawn course. 4.23 Application for withdrawal from a course must be countersigned by the parent or the guardian of the student. Request for withdrawal must be approved by the HoD. 4.24 Students are not allowed to withdraw from any course in the first semester unless necessitated by unavoidable circumstances. Such a re quest must be approved by the Director of the campus. Undergraduate Academic Rules and Regulations 2026 17",
+          "4.19 The request should be made within the first two weeks of a regular semester. Approval of the Head of Department is essential. 4.20 Students are not allowed to drop any course in the first semester. 4.21 Students cannot drop a course in the summer semester.",
+          "4.19 The request should be made within the first two weeks of a regular semester. Approval of the Head of Department is essential. 4.20 Students are not allowed to drop any course in the first semester. 4.21 Students cannot drop a course in the summer semester."
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 40914.59
+      },
+      {
+        "id": "g11",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "What is the maximum number of courses an undergraduate student can register for in a regular semester?",
+        "request_id": "1aff8a302db74a8aa158dc43433d7f34",
+        "answered_from_context": false,
+        "abstained": true,
+        "answer": "N/A",
+        "citations": [],
+        "citations_valid": 0,
+        "citations_total": 0,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0045",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.17-1.19 Scheduling of Classes",
+            "page": 8,
+            "score": 0.807
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0050",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.17-1.19 Scheduling of Classes",
+            "page": 9,
+            "score": 0.807
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0051",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.20 Scheduling of Classes",
+            "page": 9,
+            "score": 0.7849
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0122",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "6.1-6.7 6. Rules for Summer Semester",
+            "page": 29,
+            "score": 0.7683
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0138",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Top three position holders in bachelor\u2019s degree programs",
+            "page": 33,
+            "score": 0.7596
+          }
+        ],
+        "contexts": [],
+        "judge_verdict": null,
+        "judge_raw": null,
+        "latency_ms": 60034.58
+      },
+      {
+        "id": "g12",
+        "type": "answerable",
+        "must_abstain": false,
+        "question": "According to clause 1.23, what is the maximum time limit to complete a Bachelor's degree?",
+        "request_id": "12be655f049c4ee1952bab4c80d71607",
+        "answered_from_context": true,
+        "abstained": false,
+        "answer": "6 years",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.23-1.25 Bachelor\u2019s Degree Requirements",
+            "page": 10
+          }
+        ],
+        "citations_valid": 1,
+        "citations_total": 1,
+        "retrieved": [
+          {
+            "chunk_id": "eda46c98f28fe859:0053",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.23-1.25 Bachelor\u2019s Degree Requirements",
+            "page": 10,
+            "score": 0.8393
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0055",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "1.23-1.25 Bachelor\u2019s Degree Requirements",
+            "page": 11,
+            "score": 0.8329
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0048",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "Complete Degree Requirements",
+            "page": 5,
+            "score": 0.7965
+          },
+          {
+            "chunk_id": "2a8db0c840159bb3:0053",
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "33. Disciplinary Action",
+            "page": 5,
+            "score": 0.7306
+          },
+          {
+            "chunk_id": "eda46c98f28fe859:0136",
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "Top three position holders in bachelor\u2019s degree programs",
+            "page": 32,
+            "score": 0.6848
+          }
+        ],
+        "contexts": [
+          "1.23 The minimum duration of a Bachelor\u2019s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies. 1.24 When a student is readmitted with credit exemptions from a previous admission, the maximum duration allowed to complete the degree will be counted from the date of first admission. 1.25 Minimum Cumulative Grade Point Average (CGPA) of 2.00 is required for graduation. Undergraduate Academic Rules and Regulations 2026 5",
+          "1.23 The minimum duration of a Bachelor\u2019s degree is four academic years (8 regular semesters) and a maximum time limit of 6 years, further extendable for one year with the approval of Statutory Bodies. 1.24 When a student is readmitted with credit exemptions from a previous admission, the maximum duration allowed to complete the degree will be counted from the date of first admission. 1.25 Minimum Cumulative Grade Point Average (CGPA) of",
+          "As per HEC guidelines, the maximum period allowed to fulfil degree requirements is given below:",
+          "h) F a i l u r e a c a d e m i c *Further extendable for one year with the approval of Statutory Bodies Extensions will only be granted for genuine and unavoidable circumstances that have prevented student from timely completing their environment to meet the code of conduct specified by the University degree such as Iddat, Maternity, Death in the immediate family member and medical condition. When a student is readmitted with credit exemptions from a previous admission, the maximum duration allowed to complete the degree will be counted from the date of first admission.",
+          "Undergraduate Academic Rules and Regulations 2026 26 a) Student must have passed the standard courses (core and elective), labs and final year projects of the degree offered by the department in a semester to a batch with a specified number of total credit hours b) Student must not have failed, repeated or withdrawn from a course in that semester. Only those students are included in this list who have completed the semester with regular course load prescribed in the study plan c) Position is determined by the GPA earned in that semester."
+        ],
+        "judge_verdict": "NOT_SUPPORTED",
+        "judge_raw": "NOT_SUPPORTED",
+        "latency_ms": 33620.42
+      }
+    ]
+  }
+}
